@@ -1,0 +1,564 @@
+# What the random generator draws from. One entry per line, safe for any setting. Edit this, then run: node build.mjs
+# Add as many lines as you like. Entries say "they" so they fit anyone.
+
+## names: woman
+Amara
+Beatriz
+Clara
+Dalia
+Edith
+Farah
+Greta
+Hana
+Ines
+Jun
+Kalinda
+Leona
+Maren
+Nadia
+Odette
+Priya
+Rosa
+Sunniva
+Thandi
+Vera
+Wren
+Yara
+Zofia
+Mei
+
+## names: man
+Anders
+Bashir
+Caleb
+Dmitri
+Emeka
+Felix
+Goran
+Hiro
+Isaac
+Jonah
+Kofi
+Lorenzo
+Malik
+Nikolai
+Oscar
+Pavel
+Rafael
+Samir
+Tomas
+Ugo
+Viktor
+Walter
+Yusuf
+Arlo
+
+## names: either
+Alex
+Ash
+Bao
+Casey
+Devon
+Ellis
+Indigo
+Jules
+Kit
+Lin
+Marlow
+Noor
+Quinn
+Remy
+Robin
+Sage
+Sasha
+Tal
+
+## names: last
+Abara
+Almeida
+Bergström
+Calloway
+Castellan
+Dufort
+Eriksen
+Farrow
+Ferreira
+Gallo
+Haddad
+Hale
+Ishikawa
+Jankowski
+Kaplan
+Khoury
+Lindqvist
+Marsh
+Mbeki
+Moreau
+Nakamura
+Novak
+Okafor
+Orlov
+Park
+Quill
+Rao
+Rourke
+Santos
+Silva
+Tanaka
+Thorne
+Udo
+Vance
+Varga
+Weiss
+Whitlock
+Yilmaz
+Zheng
+Zoric
+
+## eyes
+dark brown
+nearly black
+hazel
+pale gray
+green
+amber
+clear blue
+one slightly darker than the other
+heavy-lidded
+quick, always moving
+hard to look away from
+tired
+deep-set
+wide, as if surprised
+
+## skin
+deep brown
+warm brown
+olive
+tan
+pale
+very dark
+golden
+freckled
+weathered
+scarred in places
+smooth, younger than their age
+lined from laughing
+
+## hair
+shaved close
+short and practical
+long, usually tied back
+thick curls
+tight coils
+braided
+straight and fine
+going gray
+fully white
+thinning
+cut by someone in a hurry
+never quite under control
+black
+dark brown
+auburn
+fair
+
+## height
+short
+a little under average
+average
+a little over average
+tall
+tall enough to duck through doorways
+
+## build
+lean
+wiry
+broad
+heavyset
+soft
+solid
+slight
+long-limbed
+strong from work, not exercise
+thinner than they used to be
+
+## marks
+a burn on one hand
+a scar through one eyebrow
+a missing fingertip
+a crooked nose, broken twice
+a limp on cold days
+ink-stained fingers
+a birthmark on the neck
+a ring they never take off
+a tattoo they won't explain
+bitten nails
+a chipped front tooth
+hands that shake a little
+
+## secret
+They let someone else be punished for something they did.
+They are not who their papers say they are.
+They can't read well, and have built a life around hiding it.
+They have been writing to someone they said was dead.
+They are very ill and have told no one.
+They were paid to make a friend.
+They know who did it. They have always known.
+The story that made their name happened to someone else.
+They send most of what they earn to a person they wronged.
+They walked past someone who was begging for help.
+They once had a chance to go home, and lied about why they didn't.
+They are being watched, and have been helping the watcher.
+They have a child nobody here knows about.
+They hate the work everyone admires them for.
+They stole the thing everyone is looking for.
+They planned to leave for good. The bag is still packed.
+
+## lie
+If I stop being useful, they will leave.
+It was my fault.
+I don't need anyone.
+I can stop whenever I want.
+People only understand force.
+I am the only one who can fix this.
+Good people don't get angry.
+If I say it out loud, it becomes real.
+Everyone else finds this easy.
+I had no choice.
+It is too late for me to change.
+Love has to be earned.
+I would have done better in their place.
+If I plan for it, it can't hurt me.
+They would forgive me if they knew.
+Nobody noticed.
+
+## contradiction
+They give wonderful advice and never take it.
+They remember every birthday and deny caring.
+They hate being lied to and can't tell the truth about themselves.
+They want to be left alone, but not forgotten.
+They are fearless with strangers and terrified of family.
+They plan everything except the things that matter.
+They collect beautiful things and never look at them.
+They are kindest to the people who deserve it least.
+
+## breaking
+Being believed, after years of not being believed.
+Finding out it was never an accident.
+Being forgiven by the one person they can't face.
+Having to choose between two people they promised to protect.
+Hearing their own words used to hurt someone.
+Losing the one place where they can rest.
+Being replaced, easily.
+Seeing a child make the same mistake.
+Learning that the person they lost chose to go.
+Being thanked for the worst thing they ever did.
+Finding out that it worked, and wasn't worth it.
+Silence from the person who always answers.
+
+## habits
+counts exits when entering a room
+hums when they think nobody is listening
+arrives early and pretends they just got there
+finishes other people's sentences, usually wrongly
+keeps a list of everyone who owes them
+eats fast, as if someone might take it
+straightens things that aren't theirs
+talks to animals as equals
+never sits with their back to a door
+saves the best bite for last
+rubs an old scar when lying
+gives nicknames to everyone
+forgets names but never faces
+can't leave a puzzle alone
+touches wood for luck
+wakes before everyone else
+apologizes to furniture
+keeps every letter
+cracks their knuckles before bad news
+always pays, never mentions it
+repeats the question to buy time
+sleeps in their clothes
+
+## voice
+Short sentences. Long pauses.
+Fast, and faster when nervous.
+Quiet enough that people lean in.
+Too loud for the room, and unaware of it.
+Formal with strangers, filthy with friends.
+Asks questions instead of answering them.
+Swears with great creativity.
+Tells everything as a story, and the story wanders.
+Says the hard part as a joke.
+Chooses each word as if it costs money.
+Trails off when it gets personal.
+Never says sorry. Says "right" instead.
+Borrows phrases from someone they lost.
+Warm on the surface, and it never quite reaches the eyes.
+
+## upbringing
+Raised by a grandparent who told the truth about everything except the family.
+The youngest of many, and the last to be told anything.
+An only child in a house full of adults who argued quietly.
+Passed between relatives until they learned not to unpack.
+Grew up comfortable, and only later learned who paid for it.
+Grew up hungry, next door to people who weren't.
+Raised by a whole neighborhood, because no one person could manage it.
+Their parents loved each other more than they loved their children.
+Brought up to take over something they never wanted.
+Grew up looking after a parent who should have been looking after them.
+Raised in a strict faith by people who meant well.
+Grew up on the move, always the new one.
+A happy childhood, which is why they were so unprepared.
+Raised by an older sibling who gave up a great deal and never mentioned it. Until they did.
+
+## turning
+They won something important and felt nothing.
+Someone took the blame for them, and never came back.
+They told the truth once, and it cost them everything.
+They were wrong about a person, and someone else paid for it.
+They were left behind, and found they could manage.
+They saved a stranger and lost a friend the same day.
+They found out what their family had done.
+They got exactly what they asked for.
+They were offered a way out and turned it down.
+They broke a promise, and nobody noticed but them.
+They were seen at their worst by someone who stayed.
+They spent a year unable to leave one room.
+A teacher believed in them, and was wrong about why.
+The place they came from stopped existing.
+
+## status
+single
+married
+widowed
+separated
+divorced
+engaged
+together, but not talking about it
+it's complicated
+
+## love: single
+There was someone. The timing was bad, and then it was too late.
+They fall in love often and never say so.
+They are happier alone than people want them to be.
+They keep choosing people who are about to leave.
+Everyone else knows who they are in love with.
+
+## love: together
+They have loved the same person for years, and still get nervous.
+It started as a favor, and neither of them has brought it up since.
+They are happy, and waiting for it to go wrong.
+They tell each other almost everything.
+They agree on nothing important, and it has worked so far.
+
+## love: over
+They still set out two cups.
+It ended over something small. It wasn't about the small thing.
+They parted well. That made it harder.
+They would go back if they were asked. They won't be asked.
+They tell people they are over it, in some detail.
+
+## joys
+the first hour of the day, before anyone wants anything
+being good at something difficult
+rain on a roof
+cooking for too many people
+winning arguments nobody else remembers
+a properly sharp blade
+old songs with the words half wrong
+fixing something other people threw away
+high places
+being underestimated
+long walks with no reason
+a well-kept secret
+the smell of bread
+gossip, if it is kind
+gossip, if it isn't
+teaching someone a trick
+sleeping through the afternoon
+dancing badly
+a good enemy
+counting money
+the moment just before a storm
+letters from far away
+games of chance
+making a child laugh
+clean sheets
+being the last to leave
+swimming in cold water
+finishing things
+silence shared with the right person
+strong drink and weak company
+
+## taboo who
+their family
+a child
+the person they love
+someone who once saved them
+a stranger in real danger
+the people who depend on them
+their own survival
+a cause they believe in
+someone who can't defend themselves
+
+## taboo not for
+the person they love
+their own life
+a friend in trouble
+any amount of money
+a good cause
+someone they owe everything
+
+## taboo why: never
+Someone did it to them once.
+They saw what it did to the person who did it.
+If they start, they don't think they could stop.
+It is the one promise they have kept.
+Somebody has to be the one who doesn't.
+They were raised on this, and it is the part that stuck.
+It is the last thing they have that is still clean.
+
+## taboo why: exception
+They couldn't live with having done nothing.
+They have already lost one person by playing fair.
+Some debts matter more than being good.
+They decided this a long time ago, on a very bad night.
+The rule was made by people who never had to choose.
+They would want someone to do it for them.
+
+## taboo why: reluctant
+Sleep, for a while. Then something harder to name.
+The good opinion of the one person who matters.
+Another piece of who they meant to be.
+They would do it well, and that is what would trouble them.
+They would never talk about it, and everyone would know.
+
+## taboo why: freely
+They stopped counting a long time ago.
+Everyone does it. They are only honest about it.
+It works.
+Nobody ever did them the courtesy of refusing.
+They don't see it as a line at all.
+They think the people who object have never been desperate.
+
+## wants: The Innocent
+To go back to the way things were.
+One place where nobody is angry.
+To be told that everything will be all right, and for it to be true.
+
+## fears: The Innocent
+That the cruel people were right.
+Being the reason something good ended.
+That they did something wrong, and nobody has told them.
+
+## wants: The Explorer
+To find somewhere they don't want to leave.
+To see what is past the point where everyone turns back.
+A life nobody else chose for them.
+
+## fears: The Explorer
+Waking up old in the town they were born in.
+That there is nothing out there either.
+Being needed so much that they have to stay.
+
+## wants: The Sage
+One answer that stays true.
+To understand why it happened, even if it can't be fixed.
+To be asked the right question, just once.
+
+## fears: The Sage
+Having been wrong for years, with confidence.
+That someone has been letting them believe it.
+Knowing the answer and not being listened to.
+
+## wants: The Hero
+To be there in time, for once.
+To prove they were worth saving.
+A fight that stays won.
+
+## fears: The Hero
+Freezing when it matters.
+Being the one who has to be rescued.
+That there is nothing to them but the fighting.
+
+## wants: The Outlaw
+To watch it all come down, and to have been right.
+To owe nothing to anybody.
+To make them say it out loud.
+
+## fears: The Outlaw
+Becoming one of them.
+Being locked in, in any sense.
+That nobody would notice if they stopped.
+
+## wants: The Magician
+To change one thing that everyone says can't be changed.
+To see behind it all, only once.
+To make something impossible look easy.
+
+## fears: The Magician
+That it will work, and then keep working.
+Being seen through.
+That the price will be paid by someone else.
+
+## wants: The Jester
+For nobody to be sad while they are in the room.
+One perfect night that people still talk about.
+To be taken seriously, without having to ask.
+
+## fears: The Jester
+The quiet after everyone goes home.
+That the joke is on them, and has been for years.
+Being asked how they really are.
+
+## wants: The Everyman
+A table with a place set for them.
+To be missed when they aren't there.
+An ordinary life, and to be left alone to live it.
+
+## fears: The Everyman
+Being the one who gets looked at.
+Finding out they were only being tolerated.
+That they are exactly as ordinary as they seem.
+
+## wants: The Lover
+To be known completely, and kept anyway.
+To hear it said first.
+Something worth ruining themselves for.
+
+## fears: The Lover
+Being politely tolerated.
+Loving someone more than they are loved.
+That they only exist when someone is looking at them.
+
+## wants: The Caregiver
+For everyone to be home, safe and fed.
+To be looked after, and not have to ask.
+To have done enough.
+
+## fears: The Caregiver
+That they will all manage perfectly well without them.
+Missing the one sign that mattered.
+That they help because they can't bear to be still.
+
+## wants: The Ruler
+To build something that outlasts them.
+One day when nothing goes wrong.
+An heir who deserves it.
+
+## fears: The Ruler
+The moment they give an order and nobody moves.
+That it only holds together because people are afraid.
+Being remembered as the one who lost it.
+
+## wants: The Creator
+To make one thing that is as good as it was in their head.
+For the work to be loved by someone who doesn't know them.
+Enough time to finish.
+
+## fears: The Creator
+That the best thing they will ever make is already behind them.
+Having nothing new to say.
+That it was only ever clever.

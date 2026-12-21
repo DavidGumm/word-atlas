@@ -1,0 +1,49 @@
+# Clothing traits: how someone dresses in any world, never the garment itself. Edit this, then run: node build.mjs
+#
+# Name | what it means | + personality you'd expect to dress this way | ! personality you wouldn't
+# An optional ~ list names entries the random generator should not put with this one. You can still pick both by hand.
+# Personality names come from ../personality-map/traits.txt. Close synonyms and opposites are worked out from the map.
+
+## Condition
+Immaculate | Not a thread out of place | + Meticulous, Vain, Disciplined, Elegant | ! Sloppy, Messy, Careless | ~ Mismatched
+Rumpled | Slept in, or close to it | + Easygoing, Exhausted, Absent-minded, Messy | ! Meticulous, Vain, Uptight
+Worn out | Past its best and still in use | + Frugal, Impoverished, Unassuming, Gritty | ! Vain, Pampered, Snobbish | ~ Refined, Ahead of fashion, Above their station
+Carefully mended | Someone took the trouble | + Frugal, Resourceful, Proud, Sentimental | ! Wasteful, Careless, Spoiled
+Marked by work | You can tell what they do all day | + Hardworking, Practical, Down-to-earth | ! Pampered, Lazy, Snobbish | ~ Refined
+Brand new | Never been worn before this week | + Wealthy, Vain, Materialistic | ! Nostalgic, Frugal, Ascetic | ~ Old-fashioned, Once someone else's, Always the same
+
+## Shape and feel
+Built for use | Chosen for what it does | + Practical, Pragmatic, Resourceful | ! Vain, Impractical, Decadent | ~ Showy
+Layered | Ready for any weather or trouble | + Cautious, Guarded, Adaptable | ! Carefree, Uninhibited
+Full of pockets | Everything they need is on them | + Resourceful, Distrustful, Inventive, Self-reliant | ! Trusting, Elegant
+Close-fitting | Nothing spare, nothing hidden | + Confident, Athletic, Seductive | ! Shy, Modest, Insecure
+Loose | Room to breathe | + Relaxed, Easygoing, Free-spirited | ! Uptight, Rigid, Proper
+Heavy | Worn almost like armor | + Guarded, Tough, Defensive | ! Delicate, Carefree, Nimble
+Soft | Made for comfort | + Gentle, Affectionate, Cuddly | ! Harsh, Intimidating, Abrasive
+Restrictive | Hard to move in, harder to relax in | + Disciplined, Proper, Traditional, Uptight | ! Free-spirited, Wild, Restless
+Revealing | More skin than most would show | + Uninhibited, Bold, Sensual | ! Modest, Prudish, Shy | ~ Meant to be forgotten, A sign of mourning
+Concealing | It hides more than it shows | + Secretive, Modest, Guarded | ! Flamboyant, Uninhibited, Open
+
+## Style
+Plain | Nothing to remark on | + Humble, Unassuming, Modest, Austere | ! Flamboyant, Vain, Grandiose
+Refined | Quietly expensive, or looks it | + Sophisticated, Elegant, Poised | ! Crude, Boorish, Unsophisticated
+Showy | Impossible to miss | + Flamboyant, Theatrical, Boastful | ! Modest, Reserved, Humble | ~ Meant to be forgotten, Below their station
+Bright | Full of color | + Cheerful, Colorful, Playful | ! Somber, Gloomy, Austere | ~ Meant to be forgotten, A sign of mourning
+Dark | Shadows and deep tones | + Brooding, Somber, Mysterious | ! Cheerful, Carefree
+Old-fashioned | From before their time | + Nostalgic, Traditional, Elderly | ! Progressive, Innovative
+Ahead of fashion | Others will copy it next year | + Innovative, Unconventional, Confident | ! Conventional, Traditional
+Mismatched | No two pieces agree | + Eccentric, Quirky, Absent-minded, Chaotic | ! Meticulous, Elegant, Conformist
+Handmade | Made by them, or for them | + Creative, Self-reliant, Artistic | ! Snobbish, Materialistic, Elitist
+Always the same | They have worn this for years | + Predictable, Methodical, Stubborn | ! Spontaneous, Fickle, Whimsical
+
+## What it says
+A uniform | It speaks for someone bigger | + Disciplined, Obedient, Dutiful, Conformist | ! Rebellious, Nonconformist, Free-spirited | ~ Mismatched, Handmade, Ahead of fashion
+A disguise | It says they are someone else | + Chameleon-like, Cunning, Deceptive | ! Authentic, Transparent, Honest
+Above their station | Dressed for the life they want | + Ambitious, Pretentious, Insecure | ! Content, Humble, Down-to-earth
+Below their station | Dressed to hide what they have | + Unassuming, Secretive, Egalitarian | ! Haughty, Snobbish, Entitled
+Once someone else's | It belonged to a person who mattered | + Sentimental, Haunted, Loyal, Nostalgic | ! Unsentimental, Detached
+A sign of faith | Their beliefs are on show | + Devout, Reverent | ! Irreverent, Nihilistic
+A sign of mourning | They are still grieving | + Melancholic, Devoted, Traditional | ! Carefree, Flippant
+Meant to provoke | They want a reaction | + Provocative, Rebellious, Irreverent | ! Proper, Conformist, Polite
+Meant to intimidate | They want you to step back | + Intimidating, Aggressive, Commanding | ! Gentle, Approachable, Meek
+Meant to be forgotten | They want you to look past them | + Subtle, Shy, Cautious, Unassuming | ! Boastful, Theatrical, Vain

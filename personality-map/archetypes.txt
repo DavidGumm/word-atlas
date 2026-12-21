@@ -1,0 +1,110 @@
+# The 12 classic character archetypes. Edit this, then run: node build.mjs
+# Traits are ranked: the first listed is the most defining.
+# core = the archetype at its best, shadow = how it goes wrong.
+# ally links are two-way, so each one only needs writing once. Opposites must name each other.
+# The order below is the order around the wheel: each archetype sits opposite the one six places later.
+
+## The Innocent (Child; Dreamer)
+drive: Independence
+wants: To be happy and live in a good world
+fears: Doing wrong and being punished for it
+core: Innocent, Optimistic, Trusting, Pure, Hopeful, Sincere, Wholesome, Kind
+shadow: Naïve, Gullible, Oblivious, Dependent, Childish
+ally: The Caregiver, The Everyman
+opposite: The Jester
+
+## The Explorer (Seeker; Wanderer)
+drive: Independence
+wants: The freedom to find out who they are
+fears: Being trapped, or empty inside
+core: Adventurous, Independent, Free-spirited, Curious, Intrepid, Self-reliant, Authentic, Wandering
+shadow: Restless, Uncommitted, Flaky, Misfit, Lonely
+ally: The Outlaw, The Sage, The Hero, The Creator
+opposite: The Everyman
+
+## The Sage (Scholar; Mentor)
+drive: Independence
+wants: To find the truth
+fears: Being deceived, or ignorant
+core: Wise, Knowledgeable, Insightful, Philosophical, Analytical, Objective, Scholarly, Intelligent
+shadow: Detached, Dogmatic, Condescending, Critical, Indecisive
+ally: The Magician, The Ruler
+opposite: The Lover
+
+## The Hero (Warrior)
+drive: Mastery
+wants: To prove their worth through courage
+fears: Weakness and cowardice
+core: Heroic, Courageous, Determined, Resilient, Disciplined, Protective, Confident, Self-sacrificing
+shadow: Arrogant, Combative, Stubborn, Reckless, Ruthless
+ally: The Ruler, The Magician
+opposite: The Caregiver
+
+## The Outlaw (Rebel; Revolutionary)
+drive: Mastery
+wants: To overturn what isn't working
+fears: Being powerless
+core: Rebellious, Defiant, Nonconformist, Audacious, Provocative, Wild, Brazen, Gritty
+shadow: Unruly, Vengeful, Dangerous, Violent, Nihilistic
+ally: The Jester, The Creator
+opposite: The Ruler
+
+## The Magician (Visionary; Alchemist)
+drive: Mastery
+wants: To understand how the world works and transform it
+fears: Unintended consequences
+core: Visionary, Mystical, Charismatic, Intuitive, Enigmatic, Inspiring, Perceptive, Spiritual
+shadow: Manipulative, Deceptive, Delusional, Scheming, Sinister
+ally: The Lover
+opposite: The Creator
+
+## The Jester (Trickster; Fool)
+drive: Belonging
+wants: To live in the moment and enjoy it
+fears: Boredom, or boring others
+core: Playful, Witty, Fun-loving, Mischievous, Irreverent, Jovial, Carefree, Spontaneous
+shadow: Flippant, Irresponsible, Sarcastic, Lazy, Wasteful
+ally: The Everyman, The Lover
+opposite: The Innocent
+
+## The Everyman (Regular person; Orphan)
+drive: Belonging
+wants: To belong
+fears: Standing out or being left out
+core: Down-to-earth, Friendly, Dependable, Unassuming, Hardworking, Realistic, Approachable, Agreeable
+shadow: Conformist, Bland, Spineless, Passive, Conventional
+ally: The Caregiver
+opposite: The Explorer
+
+## The Lover (Romantic; Companion)
+drive: Belonging
+wants: Intimacy and closeness
+fears: Being alone or unloved
+core: Passionate, Romantic, Affectionate, Devoted, Sensual, Tender, Charming, Magnetic
+shadow: Jealous, Possessive, Infatuated, Needy, Vain
+ally: The Creator, The Caregiver
+opposite: The Sage
+
+## The Caregiver (Parent; Guardian)
+drive: Stability
+wants: To protect and care for others
+fears: Selfishness and ingratitude
+core: Nurturing, Caring, Compassionate, Selfless, Generous, Supportive, Patient, Maternal
+shadow: Overbearing, Guilt-ridden, Clingy, Resentful, Self-effacing
+opposite: The Hero
+
+## The Ruler (Leader; Sovereign)
+drive: Stability
+wants: Control, order and prosperity
+fears: Chaos, or being overthrown
+core: Commanding, Authoritative, Responsible, Decisive, Strategic, Influential, Regal, Organized
+shadow: Controlling, Authoritarian, Tyrannical, Entitled, Paranoid
+opposite: The Outlaw
+
+## The Creator (Artist; Inventor)
+drive: Stability
+wants: To make something of lasting value
+fears: Mediocrity
+core: Creative, Imaginative, Inventive, Artistic, Innovative, Expressive, Ingenious, Skilled
+shadow: Perfectionist, Obsessive, Impractical, Pretentious, Melodramatic
+opposite: The Magician

@@ -1,0 +1,46 @@
+# Taboos: lines a person might refuse to cross, in any world. Edit this, then run: node build.mjs
+#
+# Name | what it means | + personality it comes easily to | ! personality it goes against | @ work that can ask it of them (optional)
+# Personality names come from ../personality-map/traits.txt. Work names come from work-traits.txt.
+
+## Truth and trust
+Lying | Saying it to someone's face | + Deceptive, Cunning, Duplicitous, Phony | ! Honest, Truthful, Sincere, Authentic | @ Deceiving, Keeping secrets
+Breaking their word | They promised | + Flaky, Treacherous, Opportunistic, Fickle | ! Honorable, Loyal, Dependable, Principled | @ Moral compromise
+Betraying a friend | Someone who trusted them | + Treacherous, Disloyal, Self-serving | ! Loyal, Devoted, Faithful | @ Moral compromise
+Telling a secret | It was not theirs to tell | + Gossipy, Indiscreet, Undermining | ! Discreet, Trustworthy, Tactful | @ Investigating
+Cheating | Winning without earning it | + Unscrupulous, Cutthroat, Dishonest | ! Fair-minded, Honorable, Scrupulous | @ Trading, Taking
+Manipulating someone | Using what they feel against them | + Manipulative, Machiavellian, Scheming | ! Straightforward, Sincere, Respectful | @ Winning people over, Deceiving
+Being unfaithful | To someone who loves them | + Unfaithful, Lascivious, Selfish | ! Faithful, Devoted, Honorable
+
+## Property and law
+Stealing | Taking what belongs to someone else | + Greedy, Opportunistic, Unscrupulous | ! Honest, Scrupulous, Ethical | @ Taking
+Breaking the law | Whoever wrote it | + Rebellious, Reckless, Amoral | ! Dutiful, Conformist, Proper | @ Outside the law
+Taking a bribe | Being paid to do the wrong thing | + Corrupt, Greedy, Materialistic | ! Principled, Scrupulous, Just | @ Judging, Moral compromise, Barely pays
+Blackmail | Pay, or everyone finds out | + Ruthless, Exploitative, Calculating | ! Compassionate, Honorable, Kind | @ Keeping secrets
+Destroying the irreplaceable | There will never be another | + Vengeful, Reckless, Callous | ! Sentimental, Cultured, Reverent | @ Destroying
+
+## Harm
+Threatening someone | Making them afraid on purpose | + Intimidating, Domineering, Hostile | ! Gentle, Polite, Diplomatic | @ Feared, Violence
+Humiliating someone | In front of other people | + Belittling, Scornful, Caustic | ! Kind, Respectful, Considerate
+Striking first | Before they had to | + Aggressive, Hot-headed, Combative | ! Pacifistic, Patient, Gentle | @ Violence
+Killing in a fight | Them or the other person | + Fierce, Ruthless, Unflinching | ! Pacifistic, Compassionate, Innocent | @ Violence, Protecting, Dangerous
+Murder | Planned, and in cold blood | + Remorseless, Cold-hearted, Bloodthirsty | ! Merciful, Humanitarian, Principled, Empathetic | @ Destroying
+Torture | Pain, to get something | + Sadistic, Cruel, Merciless | ! Compassionate, Empathetic, Ethical, Squeamish | @ Moral compromise
+Harming an innocent | Someone who did nothing wrong | + Callous, Malevolent, Indifferent | ! Protective, Just, Compassionate, Humanitarian | @ Moral compromise, Destroying
+Harming an animal | One that trusts people | + Callous, Cruel, Unsentimental | ! Tender, Kind, Sensitive | @ Cultivating
+Taking revenge | Long after it could help | + Vengeful, Resentful, Wrathful | ! Forgiving, Merciful, Magnanimous
+
+## Duty
+Leaving someone behind | They could have gone back | + Self-serving, Cowardly, Pragmatic | ! Loyal, Heroic, Protective, Caring | @ High stakes, Dangerous
+Refusing a stranger | Someone who needed help | + Indifferent, Selfish, Misanthropic | ! Altruistic, Generous, Hospitable | @ Bound by rules
+Disobeying an order | From someone with the right to give it | + Rebellious, Defiant, Independent | ! Obedient, Dutiful, Deferential
+Looking the other way | They saw it, and said nothing | + Indifferent, Cowardly, Spineless | ! Just, Righteous, Courageous | @ Following orders, Keeping secrets, Moral compromise
+Letting another take the blame | It was their fault | + Cowardly, Selfish, Duplicitous | ! Honorable, Responsible, Honest
+Trading one life for many | Doing the sums with people | + Calculating, Pragmatic, Strategic | ! Compassionate, Idealistic, Sentimental | @ Leading, High stakes
+
+## Themselves
+Begging | Asking with nothing to offer | + Desperate, Humble, Needy | ! Proud, Haughty, Self-reliant | @ Barely pays
+Admitting weakness | Out loud, to another person | + Vulnerable, Humble, Open | ! Proud, Guarded, Defensive
+Losing control | Letting it all out | + Impulsive, Volatile, Uninhibited | ! Disciplined, Controlled, Restrained
+Denying what they believe | Saying the opposite to stay safe | + Opportunistic, Wavering, Spineless | ! Principled, Devout, Idealistic, Unwavering | @ Moral compromise, Deceiving
+Giving up | Walking away for good | + Defeatist, Flaky, Apathetic | ! Determined, Tenacious, Stubborn, Persistent | @ Disbelieved

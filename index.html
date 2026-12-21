@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Atlas: maps of how words travel together</title>
+<meta name="description" content="Free, explorable maps of personality and setting words: what's similar, what's opposed, what goes well together, and what an AI will drag in with each one.">
+<style>
+:root{--bg:#14161b;--panel:#1c1f26;--line:#323743;--text:#e8e6e1;--dim:#9aa0ac;--similar:#6cb2f0;--complementary:#68c88c;--opposing:#f07d72;--pull:#c9a0ff;--gold:#e0b85c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a2550 0,var(--bg) 60%) fixed,var(--bg);color:var(--text);font:17px/1.6 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:56px 22px 40px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.lede{font-size:20px;color:#cfd2d8;max-width:46em;margin:0 0 36px}
+h2{font-size:22px;margin:48px 0 14px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.tool{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.tool:hover,.tool:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+.tool h3{margin:0 0 6px;font-size:20px}
+.tool p{margin:0;color:var(--dim);font-size:15.5px}
+.tool .go{display:inline-block;margin-top:12px;color:var(--gold);font-weight:600;font-size:15px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.links li{background:var(--panel);border:1px solid var(--line);border-left:4px solid;border-radius:8px;padding:12px 14px;font-size:15.5px;color:var(--dim)}
+.links b{display:block;color:var(--text)}
+p{max-width:46em}
+a{color:var(--similar)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+</style></head><body><main>
+<h1>Word <span>Atlas</span></h1>
+<p class="lede">Explorable maps of the words we use to describe people and places: which ones mean the same thing, which pull against each other, which go well together, and which ones an AI will quietly bring along when you use them.</p>
+
+<div class="tools">
+<a class="tool" href="personality-map.html"><h3>Personality map</h3><p>710 personality traits, linked and ranked, arranged around 12 classic character archetypes in a spinning 3D map.</p><span class="go">Explore people →</span></a>
+<a class="tool" href="setting-map.html"><h3>Setting map</h3><p>497 words for places and worlds, from Neon-lit to Hallowed, arranged around 12 setting archetypes like the Haven and the Wasteland.</p><span class="go">Explore places →</span></a>
+<a class="tool" href="character-maker.html"><h3>Character maker</h3><p>Build a character from traits, see where they're at odds with themselves, or roll a whole cast. Nothing is tied to a genre or setting.</p><span class="go">Make someone →</span></a>
+</div>
+
+<h2>Four kinds of link</h2>
+<ul class="links">
+<li style="border-color:var(--similar)"><b>Similar</b>Near-synonyms. Swap one for another to vary your wording.</li>
+<li style="border-color:var(--complementary)"><b>Goes well with</b>Different words that make sense together in one person or place.</li>
+<li style="border-color:var(--opposing)"><b>Opposing</b>Words that pull against each other. Put two in one character and you have inner conflict.</li>
+<li style="border-color:var(--pull)"><b>Pulls toward</b>What a language model associates most strongly with the word, whether you wanted it or not.</li>
+</ul>
+
+<h2>Why this helps when writing with AI</h2>
+<p>Every word comes with company. Write "gothic" and an AI will probably add haunted and eerie without being asked. The <b>Pulls toward</b> list shows that company in advance, so you can lean into it or rule it out.</p>
+<p>Some pairings work well but rarely occur to a model on its own, like a <i>haunted</i> character who is also <i>heroic</i>, or an <i>opulent</i> place that is <i>decaying</i>. These are marked <b>contrast</b>. If you want them, ask for them by name.</p>
+
+<h2>How it was made</h2>
+<p>The setting map's similar and opposing links come from two free thesauruses, Open English WordNet and the Moby Thesaurus. Links that go well together were written by hand. Association strength comes from a small open embedding model, Qwen3-Embedding, which places words that people use in similar ways close together. The thesauruses decide what kind of link two words have, and the model decides how strongly people connect them.</p>
+<p>It's an approximation. The model that runs your story learned from similar text, but it isn't the same model, so treat the pulls as a strong hint rather than a promise.</p>
+<p>Everything runs in your browser. Characters you make are saved only on your own device. The raw data is free to use: <a href="data/personality-map.json">personality-map.json</a> and <a href="data/setting-map.json">setting-map.json</a>.</p>
+
+<footer>Word data from Open English WordNet (CC BY 4.0) and the Moby Thesaurus (public domain). Associations from Qwen3-Embedding (Apache 2.0). <a href="CREDITS.md">Full credits</a>. Free and open source under the MIT license.</footer>
+</main></body></html>

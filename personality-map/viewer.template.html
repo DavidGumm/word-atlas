@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personality map</title>
+<style>
+:root{--pull:#c9a0ff;--bg:#14161b;--panel:#1c1f26;--line:#323743;--text:#e8e6e1;--dim:#9aa0ac;--similar:#6cb2f0;--complementary:#68c88c;--opposing:#f07d72;--archetype:#e0b85c}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif}
+aside{width:270px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.top{padding:14px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+h1{font-size:17px;margin:0}.home{display:block;font-size:12px;font-weight:500;color:var(--dim);text-decoration:none;letter-spacing:.06em;text-transform:uppercase}.home:hover{color:var(--text)}[data-embed] .home{display:none}
+input[type=search],select{padding:6px 8px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input[type=search]{width:100%}
+label{color:var(--dim);font-size:13px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+label select{font-size:14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--similar);outline-offset:1px}
+#list{overflow:auto;padding:6px 8px 20px}
+#list h2{font-size:13px;color:var(--dim);margin:14px 6px 4px;font-weight:600}
+#list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:3px 6px;border-radius:4px}
+#list button span{color:var(--dim);font-size:13px}
+#list button:hover,#list button[aria-current=true]{background:var(--line)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header,#tools{padding:10px 18px;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+header h2{margin:0;font-size:22px}
+#info{color:var(--dim);flex:1;min-width:200px}
+#add{border-color:var(--complementary)!important;font-weight:600}
+.toggle{cursor:pointer}.toggle circle{fill:var(--bg);stroke:var(--dim);stroke-width:1.5}.toggle text{font-size:14px;pointer-events:none}.toggle:hover circle,.toggle:focus circle{stroke:var(--text)}.toggle.has circle{fill:var(--complementary);stroke:var(--complementary)}.toggle.has text{fill:#14161b;font-weight:700}
+header button,#tools button{border:1px solid var(--line);border-radius:6px;padding:5px 11px}
+header button:hover:not(:disabled),#tools button:hover{background:var(--line)} header button:disabled{opacity:.4;cursor:default}
+.sim{accent-color:var(--similar)}.com{accent-color:var(--complementary)}.opp{accent-color:var(--opposing)}
+[hidden]{display:none!important}
+#stage{flex:1;min-height:0;overflow:auto}
+svg{width:100%;height:100%;display:block}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing!important}canvas:focus-visible{outline-offset:-3px}
+svg.map{cursor:grab;touch-action:none}
+svg text{fill:var(--text);font:14px system-ui,sans-serif}
+.node{cursor:pointer}.node rect{fill:var(--panel);stroke-width:1.5}
+.node:hover rect,.node:focus rect{fill:var(--line)}.node:focus{outline:none}
+.node:focus-visible rect{stroke-width:3}
+.dot,.head{cursor:pointer}.faded{opacity:.1}
+svg.map text{paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}
+svg.map text.name{pointer-events:none}
+#legend{display:flex;gap:6px 16px;flex-wrap:wrap;padding:9px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+#legend i.bar{width:70px;height:8px;border-radius:4px;vertical-align:baseline}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:720px){body{flex-direction:column}aside{width:100%;height:30vh;border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body>
+<aside><div class="top"><h1><a class="home" href="index.html" title="All Word Atlas tools">Word Atlas</a> Personality map</h1><input id="q" type="search" placeholder="Search traits" aria-label="Search traits">
+<label>Sort list by <select id="listSort"><option value="group">Group</option><option value="az">A to Z</option><option value="links">Most connected</option><option value="intensity">Intensity</option><option value="tone">Tone</option><option value="archetype">Archetype</option></select></label></div><div id="list"></div></aside>
+<main><header><h2 id="title"></h2><span id="info"></span><button id="add" hidden></button><button id="back">Back</button><button id="rand">Random trait</button><button id="mode">Whole map</button></header>
+<div id="tools">
+<label class="m">View <select id="dims"><option value="3">3D</option><option value="2">2D</option></select></label>
+<label class="m">Arrange by <select id="arrange"><option value="archetype" selected>Archetypes</option><option value="group">Opposing groups</option><option value="web">Natural clusters</option><option value="tone">Tone and intensity</option><option value="links">Most connected</option></select></label>
+<label class="m">Color <select id="color"><option value="archetype" selected>Archetype</option><option value="tone">Tone</option><option value="intensity">Intensity</option></select></label>
+<label class="m">Size <select id="size"><option value="links">Connections</option><option value="intensity">Intensity</option><option value="same">All equal</option></select></label>
+<label class="m">Field <select id="field"><option value="strength">All connections</option><option value="type">By link type</option><option value="off">Off</option></select></label>
+<label class="f">Sort links by <select id="linkSort"><option value="strength">Strongest</option><option value="assoc">Most associated</option><option value="az">A to Z</option><option value="intensity">Intensity</option><option value="tone">Tone</option></select></label>
+<label>Link strength <select id="min"><option value="1">All</option><option value="2">2 and up</option><option value="3">3 and up</option><option value="4">4 and up</option><option value="5">5 only</option></select></label>
+<label><input type="checkbox" class="sim" id="show-similar" checked>Similar</label>
+<label><input type="checkbox" class="com" id="show-complementary" checked>Complementary</label>
+<label><input type="checkbox" class="opp" id="show-opposing" checked>Opposing</label>
+<label class="d3"><input type="checkbox" id="spin" checked>Slow spin</label>
+<label id="mineBox" hidden><input type="checkbox" id="mine" checked><span id="mineName"></span></label>
+<button id="reset" class="m">Reset view</button>
+</div>
+<div id="stage"><svg id="svg"></svg><canvas id="cv" tabindex="0" hidden aria-label="3D map of personality traits. Arrow keys turn it, plus and minus zoom. Use the sidebar list to open traits."></canvas></div>
+<div id="legend"></div></main>
+<script>
+const D=__DATA__,T=D.traits,G=D.tags,A=D.archetypes,C=D.clusters,$=i=>document.getElementById(i),svg=$('svg');
+const NS='http://www.w3.org/2000/svg',RELS=['similar','complementary','opposing'],IDS=Object.keys(T),AIDS=Object.keys(A);
+const CLEAR=5; // below this fit a trait isn't shown as belonging to an archetype
+const TONES=['virtue','neutral','flaw'],cap=s=>s[0].toUpperCase()+s.slice(1),short=id=>A[id].label.replace(/^The /,'');
+const TONE={virtue:'#ecd9a0',neutral:'#9fb0c4',flaw:'#c07fb5'},INT=['','#7390b5','#d9b65d','#ee6f57'],NONE='#5f6572';
+const HUE=Object.fromEntries(AIDS.map((a,i)=>[a,['#f4e285','#3fb68b','#5aa9f2','#e4572e','#b23a6b','#9b7bea','#f5a742','#b08968','#ff8fab','#a5d86e','#d6c2ff','#4fd6d2'][i]]));
+const mins={map:'1',focus:'1'};
+let cur='haunted',whole=true,opened=false,hist=[],view=null,home=null,mapState=null;
+const el=(p,n,a={},txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e};
+const get=id=>T[id]||A[id]||G[id],deg=id=>RELS.reduce((s,r)=>s+T[id][r].length,0);
+const main=id=>T[id].archetypes[0]?.fit>=CLEAR?T[id].archetypes[0].id:null;
+const on=r=>$('show-'+r).checked,min=()=>+$('min').value;
+const byName=(a,b)=>get(a).label.localeCompare(get(b).label);
+const byTone=(a,b)=>TONES.indexOf(T[a].tone)-TONES.indexOf(T[b].tone);
+// ---------- Inside the character editor ----------
+// When the editor embeds this page it sends the character's traits, and this page asks it to add or remove one.
+const EMBED=document.documentElement.hasAttribute('data-embed');let own=new Set(),whose='';
+const ask=m=>{if(EMBED)parent.postMessage({from:'personality-map',...m},'*')},toggleOwn=id=>ask({type:'toggle',id});
+const spotlight=()=>EMBED&&own.size>0&&$('mine').checked;
+if(EMBED)window.addEventListener('message',e=>{if(e.source!==parent||e.data?.to!=='personality-map')return;const m=e.data;
+  if(m.type==='character'){own=new Set((m.traits||[]).filter(id=>T[id]));whose=String(m.name||'them');draw();list()}
+  if(m.type==='open'&&T[m.id])go(m.id);if(m.type==='map'){whole=true;draw();list()}});
+function go(id,push=true){if(push&&opened&&id!==cur)hist.push(cur);cur=id;whole=false;opened=true;if(!EMBED)location.hash=id;draw();list()}
+
+function list(){
+  const q=$('q').value.trim().toLowerCase(),box=$('list'),how=$('listSort').value;box.replaceChildren();
+  const group=(name,ids,note)=>{ids=ids.filter(id=>!q||[get(id).label,...get(id).aliases].some(s=>s.toLowerCase().includes(q)));if(!ids.length)return;
+    const h=document.createElement('h2');h.textContent=name;box.append(h);
+    for(const id of ids){const b=document.createElement('button');b.textContent=get(id).label;b.setAttribute('aria-current',id===cur&&!whole);b.onclick=()=>go(id);
+      if(note||own.has(id)){const s=document.createElement('span');s.textContent=(note?note(id):'')+(own.has(id)?' ✓':'');b.append(s)}box.append(b)}};
+  const all=[...IDS].sort(byName);
+  if(own.size)group(`Traits ${whose} has`,all.filter(i=>own.has(i)));
+  group('The 12 archetypes',AIDS);
+  if(how==='group')for(const c in C)group(C[c].label,all.filter(i=>T[i].cluster===c));
+  if(how==='az')group('All traits',all);
+  if(how==='links')group('Most connected first',all.sort((a,b)=>deg(b)-deg(a)),deg);
+  if(how==='intensity')[3,2,1].forEach(n=>group(['','Mild','Marked','Extreme'][n],all.filter(i=>T[i].intensity===n)));
+  if(how==='tone')TONES.forEach(t=>group(cap(t),all.filter(i=>T[i].tone===t)));
+  if(how==='archetype'){const f=i=>T[i].archetypes[0].fit;for(const a of AIDS)group(A[a].label+', best fit first',all.filter(i=>main(i)===a).sort((x,y)=>f(y)-f(x)));group('No clear archetype',all.filter(i=>!main(i)))}
+  group('Roles, beliefs and quirks',Object.keys(G));
+  if(!box.children.length)box.textContent='No traits match that search.';
+}
+
+// ---------- One trait or archetype ----------
+function pill(p){
+  const {id,x,y,color,big,n,faint}=p,label=p.label||get(id).label,w=label.length*(big?10.5:7.8)+26,h=big?42:n?36:28;
+  const g=el(svg,'g',{class:'node',tabindex:0,role:'button','aria-label':label+(n?`, strength ${n} of 5`:''),transform:`translate(${x},${y})`});
+  el(g,'rect',{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,stroke:color,'stroke-opacity':n?.25+n*.15:1});
+  el(g,'text',{'text-anchor':'middle',dy:big?6:n?2:5,style:big?'font-size:18px;font-weight:600':''},label);
+  if(n)for(let i=0;i<5;i++)el(g,'circle',{cx:(i-2)*8,cy:10,r:2.4,fill:i<n?color:'var(--line)'});
+  if(!big){g.onclick=()=>go(id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(id)}}}
+  if(EMBED&&T[id]&&!big){const has=own.has(id),t=el(svg,'g',{class:'toggle'+(has?' has':''),tabindex:0,role:'button','aria-label':`${has?'Remove':'Add'} ${label}`,transform:`translate(${x+w/2-7},${y-h/2+1})`});
+    el(t,'circle',{r:9});el(t,'text',{'text-anchor':'middle',dy:5},has?'✓':'+');t.onclick=()=>toggleOwn(id);t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleOwn(id)}}}
+}
+function columns(cols,empty){
+  const gap=46,colW=180,placed=cols.map(c=>({...c,sub:Math.max(1,Math.ceil(c.items.length/12))}));
+  const total=placed.reduce((s,c)=>s+c.sub*colW+20,0),W=Math.max(760,total);
+  const rows=Math.max(1,...placed.map(c=>Math.ceil(c.items.length/c.sub))),H=Math.max(430,175+rows*gap);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let x=(W-total)/2;const nodes=[];
+  for(const c of placed){
+    const per=Math.ceil(c.items.length/c.sub),mid=x+10+c.sub*colW/2;
+    el(svg,'path',{d:`M${W/2} 45 C${W/2} 95 ${mid} 70 ${mid} 112`,fill:'none',stroke:c.color,'stroke-width':2});
+    el(svg,'text',{x:mid,y:130,'text-anchor':'middle',style:`fill:${c.color};font-weight:600`},`${c.name} (${c.items.length})`);
+    if(!c.items.length)el(svg,'text',{x:mid,y:166,'text-anchor':'middle',style:'fill:var(--dim)'},c.empty||'None at this strength');
+    c.items.forEach((it,i)=>nodes.push({...it,x:x+10+colW*(Math.floor(i/per)+.5),y:166+(i%per)*gap,color:c.color}));
+    x+=c.sub*colW+20;
+  }
+  if(!placed.length)el(svg,'text',{x:W/2,y:130,'text-anchor':'middle'},empty);
+  nodes.forEach(pill);pill({id:cur,x:W/2,y:30,color:'var(--text)',big:true});
+}
+function focusView(){
+  svg.setAttribute('class','');
+  const t=get(cur),also=t.aliases.length?` Also: ${t.aliases.join(', ')}.`:'';$('title').textContent=t.label;
+  if(T[cur]){
+    const s=o=>t.strength[o],how=$('linkSort').value;
+    const as=o=>t.association?.[o]??-1,order={strength:null,assoc:(a,b)=>as(b)-as(a),az:byName,intensity:(a,b)=>T[b].intensity-T[a].intensity||s(b)-s(a),tone:(a,b)=>byTone(a,b)||s(b)-s(a)}[how];
+    const cols=RELS.filter(on).map(r=>{let ids=t[r].filter(o=>s(o)>=min());if(order)ids=[...ids].sort(order);return{name:cap(r),color:`var(--${r})`,items:ids.map(id=>({id,n:s(id),label:t.contrast?.includes(id)?get(id).label+' (contrast)':null}))}});
+    // Pulls toward: what the embedding model says this word drags in with it, whatever the link type.
+    if(t.pulls)cols.push({name:'Pulls toward',color:'var(--pull)',items:t.pulls.map(id=>({id,n:Math.max(1,Math.min(5,Math.round((t.association[id]-75)/5)))}))});
+    const arch=t.archetypes.filter(a=>a.fit>=CLEAR);
+    cols.push({name:'Closest archetypes',color:'var(--archetype)',empty:'No clear match',items:arch.map(a=>({id:a.id,label:short(a.id)+(a.role==='related'?'':` (${a.role})`),n:Math.min(5,Math.max(1,Math.ceil(a.fit/15)))}))});
+    columns(cols);
+    $('info').textContent=`${C[t.cluster].label}. ${cap(t.tone)}, intensity ${t.intensity} of 3.`+also;
+    legend([],t.pulls?'Dots show link strength. Pulls toward: words an AI tends to bring along with this one. Contrast: goes well with it, but an AI won\u2019t pair them unless asked.':'Five dots mark the strongest links. Click anything to move to it.');
+  }else if(A[cur]){
+    const it=ids=>ids.map(id=>({id}));
+    columns([{name:'Core traits, ranked',color:'var(--complementary)',items:it(t.core)},{name:'Shadow traits, ranked',color:'var(--opposing)',items:it(t.shadow)},
+      {name:'Allied archetypes',color:'var(--similar)',items:it(t.allies)},{name:'Opposite archetype',color:'var(--archetype)',items:it([t.opposite])}]);
+    $('info').textContent=`Wants: ${t.wants}. Fears: ${t.fears}. Driven by ${t.drive.toLowerCase()}.`+also;
+    legend([],'Core is the archetype at its best. Shadow is how it goes wrong.');
+  }else{
+    columns([{name:'Suggested traits',color:'var(--complementary)',items:t.suggests.map(id=>({id}))}]);
+    $('info').textContent=`${cap(t.kind)} tag.`+also;legend([],'Click any trait to move to it.');
+  }
+}
+function legend(items,hint){const b=$('legend');b.replaceChildren();
+  for(const[name,c]of items){const s=document.createElement('span'),i=document.createElement('i');i.setAttribute('style','background:'+c);if(c.startsWith('linear'))i.setAttribute('class','bar');s.append(i,name);b.append(s)}
+  const h=document.createElement('span');h.textContent=hint;b.append(h)}
+
+// ---------- Whole map ----------
+const spiral=(ids,cx,cy,k,pos)=>ids.forEach((id,i)=>{const r=k*Math.sqrt(i+.5),q=i*2.39996;pos[id]=[cx+r*Math.cos(q),cy+r*Math.sin(q)]});
+const LAYOUT={
+  group(){const pos={},heads=[],order=[];for(const c in C)if(!order.includes(c)&&!order.includes(C[c].opposite))order.push(c);
+    const ring=[...order,...order.map(c=>C[c].opposite)];
+    ring.forEach((c,i)=>{const q=2*Math.PI*i/ring.length-Math.PI/2,x=Math.cos(q)*1060,y=Math.sin(q)*860,ids=IDS.filter(t=>T[t].cluster===c).sort((a,b)=>deg(b)-deg(a));spiral(ids,x,y,14,pos);heads.push({text:C[c].label,x,y:y-14*Math.sqrt(ids.length)-14})});
+    return{pos,heads,info:'Each group faces its opposite.'}},
+  archetype(){const pos={},heads=[],f=i=>T[i].archetypes[0]?.fit||0;
+    AIDS.forEach((a,i)=>{const q=2*Math.PI*i/12-Math.PI/2,x=Math.cos(q)*860,y=Math.sin(q)*660,ids=IDS.filter(t=>main(t)===a).sort((p,r)=>f(r)-f(p));spiral(ids,x,y,15,pos);heads.push({text:A[a].label,id:a,x,y:y-15*Math.sqrt(ids.length)-16})});
+    const rest=IDS.filter(t=>!main(t));spiral(rest,0,0,15,pos);if(rest.length)heads.push({text:'No clear archetype',x:0,y:-15*Math.sqrt(rest.length)-16});
+    return{pos,heads,info:'Best fits sit at the center of each archetype. Opposites face each other.'}},
+  web(){const xs=IDS.map(i=>T[i].web[0]),ys=IDS.map(i=>T[i].web[1]),k=1500/Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+    return{pos:Object.fromEntries(IDS.map(i=>[i,[T[i].web[0]*k*1.25,T[i].web[1]*k]])),heads:[],info:'Similar traits pull together and opposites push apart.'}},
+  tone(){const pos={},heads=[];['flaw','neutral','virtue'].forEach((t,c)=>[3,2,1].forEach((n,r)=>{const ids=IDS.filter(i=>T[i].tone===t&&T[i].intensity===n).sort((a,b)=>deg(b)-deg(a)),x=(c-1)*580,y=(r-1)*470+20;spiral(ids,x,y,15,pos);heads.push({text:`${['','Mild','Marked','Extreme'][n]} ${t}s`.replace('neutrals','neutral'),x,y:y-15*Math.sqrt(ids.length)-16})}));
+    return{pos,heads,info:'Flaws on the left, virtues on the right, most extreme at the top.'}},
+  links(){const pos={};spiral([...IDS].sort((a,b)=>deg(b)-deg(a)),0,0,24,pos);return{pos,heads:[],info:'The most connected traits are in the middle.'}}
+};
+// ---------- Link gradient ----------
+// Each link's 0-100 score sets its transparency, color and width, so weak links sink back and strong ones stand out.
+const RGB={similar:[108,178,240],complementary:[104,200,140],opposing:[240,125,114]},mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),css=c=>`rgb(${c.map(Math.round).join(',')})`;
+const RAMP=Object.fromEntries(RELS.map(r=>[r,Array.from({length:101},(_,i)=>{const t=i/100;return css(t<.75?mix(mix(RGB[r],[52,58,76],.6),RGB[r],t/.75):mix(RGB[r],[255,255,255],(t-.75)*1.3))})]));
+const linkColor=e=>RAMP[e.type][e.score],linkWidth=e=>.35+1.35*(e.score/100)**2;
+const linkAlpha=(e,n)=>Math.min(.85,(.02+.46*(e.score/100)**2.6)*Math.min(1.5,(D.edges.length/(n||1))**.25));
+const weakFirst=edges=>[...edges].sort((a,b)=>a.score-b.score);
+// ---------- Connection field ----------
+// Every trait spreads a soft glow sized by the total strength of its visible links. Overlapping glows add up.
+const HEAT=[[0,[36,44,104]],[.3,[70,62,170]],[.55,[138,66,190]],[.8,[214,92,190]],[1,[255,196,226]]];
+const heat=v=>{let i=1;while(i<HEAT.length-1&&v>HEAT[i][0])i++;const[a,c]=HEAT[i-1],[b,d]=HEAT[i];return mix(c,d,Math.max(0,Math.min(1,(v-a)/(b-a))))};
+const HEATS=Array.from({length:256},(_,i)=>heat(i/255));
+function pull(edges){const w=Object.fromEntries(IDS.map(i=>[i,[0,0,0]]));for(const e of edges){const r=RELS.indexOf(e.type);w[e.source][r]+=e.strength;w[e.target][r]+=e.strength}return w}
+const share=w=>{const t=[0,0,0];for(const i of IDS)w[i].forEach((x,r)=>t[r]+=x);return t};
+const fieldCv=document.createElement('canvas');
+// spots: [x, y, spread, weights, brightness], all in grid cells
+function paintField(spots,w,h,totals){
+  const sum=new Float32Array(w*h*3);
+  for(const[x,y,s,q,f]of spots){const R=s*3.3,x0=Math.max(0,Math.ceil(x-R)),x1=Math.min(w-1,Math.floor(x+R)),y0=Math.max(0,Math.ceil(y-R)),y1=Math.min(h-1,Math.floor(y+R));if(x0>x1||y0>y1)continue;
+    const gx=[];for(let i=x0;i<=x1;i++)gx.push(Math.exp(-((i-x)**2)/(2*s*s)));
+    for(let j=y0;j<=y1;j++){const gy=f*Math.exp(-((j-y)**2)/(2*s*s));let k=(j*w+x0)*3;for(let i=0;i<gx.length;i++){const g=gy*gx[i];sum[k++]+=g*q[0];sum[k++]+=g*q[1];sum[k++]+=g*q[2]}}}
+  let top=0;for(let k=0;k<sum.length;k+=3)top=Math.max(top,sum[k]+sum[k+1]+sum[k+2]);
+  if(fieldCv.width!==w||fieldCv.height!==h){fieldCv.width=w;fieldCv.height=h}
+  const g=fieldCv.getContext('2d'),img=g.createImageData(w,h),px=img.data,byType=$('field').value==='type',all=totals[0]+totals[1]+totals[2]||1;
+  if(top)for(let k=0,o=0;k<sum.length;k+=3,o+=4){const t=sum[k]+sum[k+1]+sum[k+2];if(!t)continue;const v=Math.pow(t/top,.75);let c;
+    if(byType){// color by whichever link type is more common here than on the map as a whole
+      const m=RELS.map((_,r)=>totals[r]?(sum[k+r]/t/(totals[r]/all))**4:0),z=m[0]+m[1]+m[2]||1;c=[0,1,2].map(a=>RELS.reduce((q,r,i)=>q+RGB[r][a]*m[i]/z,0))}
+    else c=HEATS[Math.round(v*255)];
+    px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=255*.58*v}
+  g.putImageData(img,0,0);return fieldCv}
+const dotFill=id=>{const col=$('color').value;return col==='tone'?TONE[T[id].tone]:col==='intensity'?INT[T[id].intensity]:HUE[main(id)]||NONE};
+const dotSize=id=>{const size=$('size').value;return size==='same'?5:size==='intensity'?2.5+T[id].intensity*1.6:2.5+Math.sqrt(deg(id))*.75};
+const bars=()=>{const g=c=>`linear-gradient(90deg,${c.join(',')})`,f=$('field').value,r=RELS.find(on)||'similar';
+  return[['Link: weak to strong',g([0,25,50,75,100].map(i=>RAMP[r][i].replace('rgb(','rgba(').replace(')',`,${.1+.9*(i/100)**2})`)))],...(f==='strength'?[['Field: fewer to more connections',g(['#14161b',...HEAT.map(h=>css(h[1]))])]]:f==='type'?[['Field: link type that stands out most',g(RELS.map(x=>css(RGB[x])))]]:[])]};
+function describe(edges,info,hint){const col=$('color').value;
+  $('title').textContent='Whole map';$('info').textContent=`${edges.length.toLocaleString()} links shown between ${IDS.length} traits. ${info}`;
+  legend((col==='tone'?TONES.map(t=>[cap(t),TONE[t]]):col==='intensity'?[['Mild',INT[1]],['Marked',INT[2]],['Extreme',INT[3]]]:[...AIDS.map(a=>[short(a),HUE[a]]),['No clear match',NONE]]).concat(bars()),hint)}
+function wholeView(){
+  const m=min(),edges=weakFirst(D.edges.filter(e=>on(e.type)&&e.strength>=m));
+  if(is3d()){describe(edges,setup3(edges),'Drag to turn, scroll to zoom, Shift-drag to slide, hover to trace links, click to open.');return}
+  svg.setAttribute('class','map');
+  const {pos,heads,info}=LAYOUT[$('arrange').value](),spot=spotlight(),base=e=>linkAlpha(e,edges.length)*(spot?(own.has(e.source)&&own.has(e.target)?2.5:.3):1);
+  const glow=$('field').value!=='off'&&edges.length?el(svg,'image',{preserveAspectRatio:'none',style:'pointer-events:none'}):null;
+  const lines=edges.map(e=>{const a=pos[e.source],b=pos[e.target];return[e,el(svg,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:linkColor(e),'stroke-width':linkWidth(e)*1.3,'stroke-opacity':base(e)})]});
+  const near={};for(const e of edges){(near[e.source]??=new Set).add(e.target);(near[e.target]??=new Set).add(e.source)}
+  const dots={},fill=dotFill,radius=dotSize;
+  const light=id=>{for(const[e,l]of lines)l.setAttribute('stroke-opacity',!id?base(e):(e.source===id||e.target===id)?.25+.75*(e.score/100)**2:.015);
+    glow?.setAttribute('opacity',id?.25:1);
+    for(const d in dots)dots[d].classList.toggle('faded',!!id&&d!==id&&!near[id]?.has(d));mapState.hover=id;labels()};
+  for(const id of IDS){const c=dots[id]=el(svg,'circle',{class:'dot',cx:pos[id][0],cy:pos[id][1],r:radius(id)*(own.has(id)?1.35:1),fill:fill(id),...(own.has(id)?{stroke:'#fff','stroke-width':2.5}:spot?{'fill-opacity':.35}:{})});
+    c.onpointerenter=()=>{if(!drag)light(id)};c.onpointerleave=()=>{if(!drag)light(null)};c.onclick=()=>{if(!moved)go(id)}}
+  const layer=el(svg,'g');mapState={pos,heads,layer,near,radius,hover:null,rank:[...IDS].sort((a,b)=>deg(b)-deg(a))};
+  const pts=[...Object.values(pos),...heads.map(h=>[h.x,h.y-20])],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),pad=60;
+  home=[Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)-Math.min(...xs)+2*pad,Math.max(...ys)-Math.min(...ys)+2*pad];
+  if(glow){const g=200,u=(home[2]+2*g)/300,w=300,h=Math.ceil((home[3]+2*g)/u),q=pull(edges),f=paintField(IDS.map(i=>[(pos[i][0]-home[0]+g)/u-.5,(pos[i][1]-home[1]+g)/u-.5,68/u,q[i],1]),w,h,share(q));
+    for(const[k,v]of Object.entries({x:home[0]-g,y:home[1]-g,width:w*u,height:h*u,href:f.toDataURL()}))glow.setAttribute(k,v)}
+  if(!view)view=[...home];applyView();
+  describe(edges,info,'Scroll to zoom, drag to move, hover to trace links, click to open.');
+}
+// Names are drawn at a constant screen size, best-connected first, skipping any that would overlap.
+// Zooming in makes room for more of them.
+function labels(){
+  const {pos,heads,layer,near,radius,hover,rank}=mapState;layer.replaceChildren();
+  const box=svg.getBoundingClientRect(),u=Math.max(view[2]/(box.width||1000),view[3]/(box.height||700)),used=[];
+  const put=(text,x,y,px,o={})=>{const w=text.length*px*.56*u,h=px*1.15*u,r=[x-w/2,y-h,x+w/2,y+h*.2];
+    if(!o.force&&used.some(b=>r[0]<b[2]&&b[0]<r[2]&&r[1]<b[3]&&b[1]<r[3]))return;used.push(r);
+    const e=el(layer,'text',{x,y,'text-anchor':'middle',class:o.id?'head':'name',style:`font-size:${px*u}px;stroke-width:${4*u}px;${o.style||''}`},text);if(o.id)e.onclick=()=>{if(!moved)go(o.id)}};
+  const name=(id,px,o)=>put(T[id].label,pos[id][0],pos[id][1]-radius(id)-3*u,px,o);
+  if(hover){name(hover,17,{force:true,style:'font-weight:600'});const s=T[hover].strength;[...(near[hover]||[])].sort((a,b)=>s[b]-s[a]).forEach(id=>name(id,12.5));return}
+  for(const h of heads)put(h.text,h.x,h.y,14,{force:true,id:h.id,style:`font-weight:600;fill:${h.id?'var(--archetype)':'var(--text)'}`});
+  if(spotlight())for(const id of own)name(id,13,{style:'fill:#fff;font-weight:600'});
+  for(const id of rank){if(spotlight()&&own.has(id))continue;const[x,y]=pos[id];if(x>view[0]&&x<view[0]+view[2]&&y>view[1]&&y<view[1]+view[3])name(id,11.5,{style:'fill:#c9ccd3'})}
+}
+let queued=false;
+function applyView(){svg.setAttribute('viewBox',view.join(' '));if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;if(whole&&!is3d())labels()})}}
+let drag=null,moved=false;
+const scale=()=>{const b=svg.getBoundingClientRect();return Math.max(view[2]/b.width,view[3]/b.height)};
+svg.onwheel=e=>{if(!whole)return;e.preventDefault();const b=svg.getBoundingClientRect(),u=scale(),k=Math.min(home[2]*1.5/view[2],Math.max(home[2]/25/view[2],Math.exp(e.deltaY*.0015)));
+  const px=view[0]+view[2]/2+(e.clientX-b.left-b.width/2)*u,py=view[1]+view[3]/2+(e.clientY-b.top-b.height/2)*u;
+  view=[px-(px-view[0])*k,py-(py-view[1])*k,view[2]*k,view[3]*k];applyView()};
+svg.onpointerdown=e=>{if(!whole)return;drag=[e.clientX,e.clientY,...view];moved=false};
+window.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>4)moved=true;if(moved){const u=scale();view=[drag[2]-dx*u,drag[3]-dy*u,view[2],view[3]];applyView()}};
+window.onpointerup=window.onpointercancel=()=>{drag=null};
+window.onresize=()=>{if(whole)is3d()?ask3():applyView()};
+
+// ---------- 3D map ----------
+// Plain canvas with its own small projection, so the page stays one offline file.
+const cv=$('cv'),cx3=cv.getContext('2d');
+const is3d=()=>$('dims').value==='3';
+const halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r},add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],norm3=a=>Math.hypot(...a);
+const ball=(ids,c,k,pos)=>ids.forEach((id,i)=>{const y=1-2*halton(i+1,2),q=2*Math.PI*halton(i+1,3),s=Math.sqrt(1-y*y),r=k*Math.cbrt(i+.3);pos[id]=[c[0]+r*s*Math.cos(q),c[1]+r*y,c[2]+r*s*Math.sin(q)]});
+// Spread n axes evenly; each axis carries a pair of opposites, one at each end.
+function axes(n){let P=Array.from({length:n},(_,i)=>{const y=1-(i+.5)/n,s=Math.sqrt(1-y*y),q=i*2.39996;return[s*Math.cos(q),y,s*Math.sin(q)]});
+  for(let t=0;t<300;t++)P=P.map((p,i)=>{let f=[0,0,0];P.forEach((o,j)=>{if(i!==j)for(const g of[1,-1]){const d=add(p,o,-g),l=norm3(d)+.01;f=add(f,d,1/l**3)}});const m=add(p,f,.02),l=norm3(m);return m.map(v=>v/l)});return P}
+// The 12 archetypes take the 12 corners of an icosahedron, arranged so allies end up near each other.
+let icoCache=null;
+function ico(){if(icoCache)return icoCache;const g=(1+Math.sqrt(5))/2,l=Math.hypot(1,g),V=[[0,1,g],[0,1,-g],[1,g,0],[-1,g,0],[g,0,1],[-g,0,1]].map(v=>v.map(x=>x/l));
+  const pairs=AIDS.slice(0,6).map(a=>[a,A[a].opposite]),ally=[];for(const a of AIDS)for(const b of A[a].allies)if(a<b)ally.push([a,b]);
+  let best=-1e9;const tryIt=(order,left)=>{if(left.length){left.forEach((v,i)=>tryIt([...order,v],left.filter((_,j)=>j!==i)));return}
+    for(let bits=0;bits<32;bits++){const at={};pairs.forEach(([a,b],i)=>{const s=bits>>i&1?-1:1,v=V[order[i]];at[a]=v.map(x=>x*s);at[b]=v.map(x=>-x*s)});
+      const score=ally.reduce((t,[a,b])=>t+at[a][0]*at[b][0]+at[a][1]*at[b][1]+at[a][2]*at[b][2],0);if(score>best+1e-9){best=score;icoCache=at}}};
+  tryIt([0],[1,2,3,4,5]);return icoCache}
+const LAYOUT3={
+  group(){const pos={},heads=[],pairs=[];for(const c in C)if(!pairs.flat().includes(c))pairs.push([c,C[c].opposite]);
+    axes(pairs.length).forEach((v,i)=>pairs[i].forEach((c,s)=>{const o=v.map(x=>x*(s?-700:700)),ids=IDS.filter(t=>T[t].cluster===c).sort((a,b)=>deg(b)-deg(a));ball(ids,o,34,pos);heads.push({text:C[c].label,at:o,r:34*Math.cbrt(ids.length)})}));
+    return{pos,heads,info:'Each group sits on the opposite side of the globe from its opposite.'}},
+  archetype(){const pos={},heads=[],at=ico(),f=i=>T[i].archetypes[0]?.fit||0;
+    for(const a of AIDS){const o=at[a].map(x=>x*720),ids=IDS.filter(t=>main(t)===a).sort((p,r)=>f(r)-f(p));ball(ids,o,44,pos);heads.push({text:A[a].label,id:a,at:o,r:44*Math.cbrt(ids.length)})}
+    const rest=IDS.filter(t=>!main(t));ball(rest,[0,0,0],40,pos);if(rest.length)heads.push({text:'No clear archetype',at:[0,0,0],r:40*Math.cbrt(rest.length)});
+    return{pos,heads,info:'Opposite archetypes are on opposite sides, and allies are placed near each other. Best fits sit at the center of each cluster.'}},
+  web(){const far=Math.max(...IDS.map(i=>norm3(T[i].web3))),k=900/far;return{pos:Object.fromEntries(IDS.map(i=>[i,T[i].web3.map(x=>x*k)])),heads:[],info:'Similar traits pull together and opposites push apart.'}},
+  tone(){const pos={},heads=[],ds=IDS.map(deg),lo=Math.min(...ds),hi=Math.max(...ds);
+    ['flaw','neutral','virtue'].forEach((t,c)=>[3,2,1].forEach((n,r)=>{const ids=IDS.filter(i=>T[i].tone===t&&T[i].intensity===n).sort((a,b)=>deg(b)-deg(a)),o=[(c-1)*560,(r-1)*470,0],flat={};spiral(ids,0,0,16,flat);
+      ids.forEach(i=>pos[i]=[o[0]+flat[i][0],o[1]+flat[i][1],-260+620*Math.sqrt((deg(i)-lo)/(hi-lo))]);heads.push({text:`${['','Mild','Marked','Extreme'][n]} ${t}s`.replace('neutrals','neutral'),at:o,r:16*Math.sqrt(ids.length)})}));
+    return{pos,heads,info:'Flaws on the left, virtues on the right, most extreme at the top. Better-connected traits stand further forward.'}},
+  links(){const pos={};ball([...IDS].sort((a,b)=>deg(b)-deg(a)),[0,0,0],100,pos);return{pos,heads:[],info:'The most connected traits are at the core, the least connected on the outside.'}}
+};
+const FOCAL=1.2,FIT={tone:2.1};
+let s3=null,cam=null,queued3=false,lastT=0;
+const fresh=()=>({yaw:.45,pitch:.3,dist:s3.R*(FIT[$('arrange').value]||2.6),target:[0,0,0]});
+function setup3(edges){
+  const L=LAYOUT3[$('arrange').value](),near={};
+  for(const e of edges){(near[e.source]??=new Set).add(e.target);(near[e.target]??=new Set).add(e.source)}
+  const q=pull(edges);s3={...L,edges,near,q,totals:share(q),R:Math.max(...IDS.map(i=>norm3(L.pos[i]))),hover:null,rank:[...IDS].sort((a,b)=>deg(b)-deg(a)),shown:new Set(),P:{},boxes:[]};
+  if(!cam){cam=fresh();if($('arrange').value==='tone')Object.assign(cam,{yaw:.3,pitch:.15})}
+  ask3();return L.info;
+}
+function rotate(v){const a=Math.cos(cam.yaw),b=Math.sin(cam.yaw),c=Math.cos(cam.pitch),d=Math.sin(cam.pitch),x=a*v[0]+b*v[2],z=-b*v[0]+a*v[2];return[x,c*v[1]-d*z,d*v[1]+c*z]}
+function unrotate(v){const a=Math.cos(cam.yaw),b=Math.sin(cam.yaw),c=Math.cos(cam.pitch),d=Math.sin(cam.pitch),y=c*v[1]+d*v[2],z=-d*v[1]+c*v[2];return[a*v[0]-b*z,y,b*v[0]+a*z]}
+function ask3(){if(!queued3){queued3=true;requestAnimationFrame(frame3)}}
+function frame3(now=0){queued3=false;if(!whole||!is3d())return;
+  const spinning=$('spin').checked&&!s3.hover&&!ptr.size;
+  if(spinning)cam.yaw+=Math.min(50,now-lastT)*.00012;lastT=now;
+  paint3();if($('spin').checked)ask3()}
+function paint3(){
+  const box=cv.getBoundingClientRect(),W=box.width||1000,H=box.height||700,dpr=window.devicePixelRatio||1,c=cx3,{pos,edges,near,hover,heads,rank,P}=s3;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1;c.fillStyle='#14161b';c.fillRect(0,0,W,H);
+  const F=Math.min(W,H)*FOCAL,cut=s3.R*.04,see=v=>{const p=rotate(add(v,cam.target,-1)),d=cam.dist-p[2];return{c:p,d,x:W/2+p[0]*F/d,y:H/2+p[1]*F/d,k:F/d,ok:d>cut}};
+  let lo=1e9,hi=-1e9;for(const id of IDS){const p=P[id]=see(pos[id]);if(p.ok){lo=Math.min(lo,p.d);hi=Math.max(hi,p.d)}}
+  const back=d=>Math.min(1,Math.max(0,(d-lo)/(hi-lo||1))),fog=d=>1-.78*back(d); // 0 is nearest, 1 is furthest
+  if($('field').value!=='off'&&edges.length){const cell=8,spots=[];for(const id of IDS){const p=P[id];if(p.ok)spots.push([p.x/cell-.5,p.y/cell-.5,Math.min(15,Math.max(1.5,105*p.k/cell)),s3.q[id],fog(p.d)])}
+    const w=Math.ceil(W/cell),h=Math.ceil(H/cell);c.globalAlpha=hover?.25:1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(paintField(spots,w,h,s3.totals),0,0,w*cell,h*cell)}
+  const spot=spotlight()&&!hover,lit=id=>!hover||id===hover||near[hover]?.has(id);
+  const line=(e,alpha,w)=>{let a=P[e.source],b=P[e.target];if(!a.ok&&!b.ok)return;
+    const clip=(p,q)=>{if(p.ok)return[p.x,p.y];const t=(cam.dist-cut-p.c[2])/(q.c[2]-p.c[2]),m=add(p.c,add(q.c,p.c,-1),t);return[W/2+m[0]*F/cut,H/2+m[1]*F/cut]};
+    const s=clip(a,b),t=clip(b,a);c.globalAlpha=alpha;c.strokeStyle=linkColor(e);c.lineWidth=w;c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(t[0],t[1]);c.stroke()};
+  const mine=[];for(const e of edges){if(hover&&(e.source===hover||e.target===hover)){mine.push(e);continue}
+    line(e,hover?.02:(spot?(own.has(e.source)&&own.has(e.target)?3:.3):1)*linkAlpha(e,edges.length)*fog((P[e.source].d+P[e.target].d)/2),linkWidth(e))}
+  for(const e of mine)line(e,.25+.75*(e.score/100)**2,.8+2*(e.score/100)**2);
+  const size=p=>Math.max(1.2,Math.min(40,p.r*1.7*p.k));
+  s3.order=IDS.filter(id=>P[id].ok).sort((a,b)=>P[b].d-P[a].d);
+  for(const id of s3.order){const p=P[id];p.r=dotSize(id);p.px=size(p);if(p.x<-50||p.x>W+50||p.y<-50||p.y>H+50)continue;
+    const has=own.has(id);c.globalAlpha=lit(id)?(hover?1:spot?(has?Math.max(.8,fog(p.d)):fog(p.d)*.35):fog(p.d)):.08;c.fillStyle=dotFill(id);c.beginPath();c.arc(p.x,p.y,p.px,0,7);c.fill();
+    if(p.px>2.6&&lit(id)){c.globalAlpha*=.45;c.fillStyle='#fff';c.beginPath();c.arc(p.x-p.px*.3,p.y-p.px*.3,p.px*.32,0,7);c.fill()}
+    if(has&&lit(id)){c.globalAlpha=hover?1:Math.max(.7,fog(p.d));c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,p.px+3,0,7);c.stroke()}}
+  // Names: nearest headings first, then names already on screen (stops flicker while turning), then best connected.
+  const used=[];s3.boxes=[];const shown=new Set;
+  const put=(text,x,y,px,alpha,o={})=>{c.font=`${o.bold?600:400} ${px}px system-ui,sans-serif`;const w=c.measureText(text).width,r=[x-w/2-2,y-px,x+w/2+2,y+px*.25];
+    if(r[2]<0||r[0]>W||r[3]<0||r[1]>H||!o.force&&used.some(b=>r[0]<b[2]&&b[0]<r[2]&&r[1]<b[3]&&b[1]<r[3]))return false;used.push(r);
+    c.globalAlpha=alpha;c.textAlign='center';c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#14161b';c.strokeText(text,x,y);c.fillStyle=o.color||'#dfe1e6';c.fillText(text,x,y);if(o.id)s3.boxes.push([r,o.id]);return true};
+  const name=(id,px,alpha,o)=>{const p=P[id];return p.ok&&put(T[id].label,p.x,p.y-p.px-4,px,alpha,o)};
+  if(hover){name(hover,17,1,{force:true,bold:true,color:'#fff'});const s=T[hover].strength;[...(near[hover]||[])].sort((a,b)=>s[b]-s[a]).forEach(id=>name(id,13,1))}
+  else{
+    for(const h of heads.map(h=>({...h,p:see(h.at)})).filter(h=>h.p.ok).sort((a,b)=>a.p.d-b.p.d))put(h.text,h.p.x,h.p.y-h.r*h.p.k-8,14,Math.max(.4,fog(h.p.d)),{bold:true,id:h.id,color:h.id?'#e0b85c':'#fff'});
+    if(spot)for(const id of rank)if(own.has(id))name(id,13,Math.max(.75,fog(P[id].d)),{bold:true,color:'#fff'});
+    for(const id of[...rank.filter(i=>s3.shown.has(i)),...rank.filter(i=>!s3.shown.has(i))])if(P[id].ok&&!(spot&&own.has(id))&&back(P[id].d)<.5&&name(id,12,Math.max(.5,fog(P[id].d))))shown.add(id);
+    s3.shown=shown}
+  c.globalAlpha=1;
+}
+const ptr=new Map;let gone=0,pinch=0;
+const at3=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+function pick(x,y){for(const[r,id]of s3.boxes)if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])return id;
+  for(const id of[...(s3.order||[])].reverse()){const p=s3.P[id];if(Math.hypot(p.x-x,p.y-y)<Math.max(6,p.px+3))return id}return null}
+function zoom3(k,x,y){const next=Math.min(s3.R*5,Math.max(s3.R*.12,cam.dist*k));k=next/cam.dist;
+  if(k<1){let best=null,far=120;for(const id of IDS){const p=s3.P[id];if(!p?.ok)continue;const d=Math.hypot(p.x-x,p.y-y)+40*(p.d/cam.dist);if(d<far){far=d;best=id}}
+    if(best)cam.target=add(cam.target,add(s3.pos[best],cam.target,-1),Math.min(1,(1-k)*1.3))}
+  else cam.target=cam.target.map(v=>v/k);
+  cam.dist=next;ask3()}
+function slide(dx,dy){const b=cv.getBoundingClientRect(),u=cam.dist/(Math.min(b.width,b.height)*FOCAL);cam.target=add(cam.target,unrotate([dx*u,dy*u,0]),-1)}
+function turn(dx,dy){cam.yaw+=dx*.006;cam.pitch=Math.max(-1.5,Math.min(1.5,cam.pitch-dy*.006))}
+cv.onwheel=e=>{e.preventDefault();zoom3(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.003),...at3(e))};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(!ptr.size)gone=0;ptr.set(e.pointerId,[e.clientX,e.clientY]);pinch=0;s3.hover=null};
+cv.onpointermove=e=>{const was=ptr.get(e.pointerId);
+  if(!was){const h=pick(...at3(e)),t=T[h]?h:null;cv.style.cursor=h?'pointer':'grab';if(t!==s3.hover){s3.hover=t;ask3()}return}
+  const dx=e.clientX-was[0],dy=e.clientY-was[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);gone+=Math.hypot(dx,dy);
+  if(ptr.size>1){gone=99;const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();if(pinch)zoom3(pinch/d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d}
+  else if(gone>4){$('spin').checked=false;e.shiftKey||e.buttons===2?slide(dx,dy):turn(dx,dy)}
+  ask3()};
+cv.onpointerup=e=>{const click=ptr.has(e.pointerId)&&gone<=4&&ptr.size===1&&e.button!==2;ptr.delete(e.pointerId);pinch=0;if(click){const id=pick(...at3(e));if(id)go(id)}};
+cv.onpointercancel=e=>{ptr.delete(e.pointerId);pinch=0};
+cv.onpointerleave=()=>{if(s3?.hover&&!ptr.size){s3.hover=null;ask3()}};
+cv.oncontextmenu=e=>e.preventDefault();
+cv.onkeydown=e=>{const m={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key],b=cv.getBoundingClientRect();
+  if(m){e.preventDefault();$('spin').checked=false;turn(...m);ask3()}else if(e.key==='+'||e.key==='=')zoom3(.85,b.width/2,b.height/2);else if(e.key==='-')zoom3(1.18,b.width/2,b.height/2)};
+$('spin').onchange=()=>{if(whole&&is3d())ask3()};
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)$('spin').checked=false;
+
+
+
+function draw(){const d3=whole&&is3d();svg.replaceChildren();svg.toggleAttribute('hidden',d3);cv.hidden=!d3;document.querySelectorAll('.d3').forEach(e=>e.hidden=!d3);$('min').value=mins[whole?'map':'focus'];document.querySelectorAll('.m').forEach(e=>e.hidden=!whole);document.querySelectorAll('.f').forEach(e=>e.hidden=whole||!T[cur]);
+  $('tools').hidden=!whole&&!T[cur];whole?wholeView():focusView();$('mode').textContent=whole?(opened?`Back to ${get(cur).label}`:'Single trait view'):'Whole map';$('back').disabled=!hist.length;
+  if(EMBED){$('add').hidden=whole||!T[cur];$('add').textContent=own.has(cur)?`Remove from ${whose}`:`Add to ${whose}`;$('mineBox').hidden=!whole||!own.size;$('mineName').textContent=`Highlight ${whose}`}}
+$('q').oninput=$('listSort').onchange=list;$('mode').onclick=()=>{whole=!whole;if(whole){if(!EMBED)location.hash=''}else opened=true;draw();list()};
+$('back').onclick=()=>{if(hist.length)go(hist.pop(),false)};
+$('add').onclick=()=>toggleOwn(cur);$('mine').onchange=draw;
+$('rand').onclick=()=>go(IDS[Math.floor(Math.random()*IDS.length)]);
+$('min').onchange=()=>{mins[whole?'map':'focus']=$('min').value;draw()};
+for(const i of ['color','size','field','linkSort',...RELS.map(r=>'show-'+r)])$(i).onchange=draw;
+$('arrange').onchange=()=>{view=cam=null;draw()};$('dims').onchange=draw;
+$('reset').onclick=()=>{if(is3d()){cam=null;draw()}else{view=[...home];applyView()}};
+const start=decodeURIComponent(location.hash.slice(1));if(!EMBED&&get(start)){cur=start;whole=false;opened=true} // a link to one trait still opens that trait
+draw();list();ask({type:'ready'});
+</script></body></html>

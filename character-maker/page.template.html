@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character maker</title>
+<style>
+:root{--bg:#14161b;--panel:#1c1f26;--field:#101217;--line:#323743;--text:#e8e6e1;--dim:#a3a9b5;--blue:#6cb2f0;--green:#68c88c;--red:#f07d72;--gold:#e0b85c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button:hover{background:var(--line)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+[hidden]{display:none!important}
+#bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+#bar h1{font-size:17px;margin:0 10px 0 0}.home{font-size:12px;font-weight:500;color:var(--dim,#9aa0ac);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}.home:hover{color:inherit}
+#bar select{max-width:230px}
+#status{color:var(--dim);font-size:14px;margin-left:auto}
+#page{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:32px;max-width:1280px;margin:0 auto;padding:20px}
+#tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:8px}
+#tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 16px;color:var(--dim)}
+#tabs button[aria-selected=true]{color:var(--text);border-color:var(--gold);font-weight:600}
+.lead{color:var(--dim);margin:8px 0 0;max-width:62ch}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.wide{grid-column:1/-1}
+label,.label{display:block;font-size:14px;color:var(--dim);margin-bottom:4px}
+input,textarea,select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+#bar select{width:auto}
+textarea{resize:vertical;min-height:72px;field-sizing:content}
+::placeholder{color:#7d8493;opacity:1}
+.items{display:grid;gap:6px}
+.item{display:flex;gap:6px}
+.item button{flex:none;padding:5px 10px;color:var(--dim)}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.card>button{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.chip button{border:0;border-radius:0;padding:4px 9px}
+.chip .star{color:var(--dim);padding-right:4px}
+.chip.defining{border-color:var(--gold)}.chip.defining .star{color:var(--gold)}
+.chip .x{color:var(--dim);padding-left:4px}
+.chip span{padding:4px 2px}
+.add{border-style:dashed;border-radius:16px;padding:3px 12px}
+.picker{margin-top:14px;display:grid;gap:12px}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-bottom:18px}
+.work button{text-align:left;padding:8px 11px;display:flex;flex-direction:column;gap:2px;border-radius:8px}
+.work button small{color:var(--dim);font-size:13px;line-height:1.35}
+.work button[aria-pressed=true]{border-color:var(--gold);background:#2a2720}
+.group{border-top:1px solid var(--line)}.group summary{cursor:pointer;padding:9px 2px}.group summary span{color:var(--gold);font-size:14px;margin-left:12px}.group .work{margin:6px 0 16px}
+.about{display:block;color:var(--dim);font-size:14px;font-weight:400}.card h3{margin-bottom:12px}
+.check{display:flex;gap:8px;align-items:center;margin:12px 0 0;color:var(--text)}.check input{width:auto}
+.fit{color:var(--green)}.friction{color:var(--red)}
+aside{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;padding-right:6px}
+#id{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#face{flex:none;width:66px;height:80px;border-radius:6px;background:var(--line);display:grid;place-items:center;font-size:24px;font-weight:600}
+#id strong{font-size:19px;line-height:1.25;display:block;overflow-wrap:anywhere}
+#id div div{color:var(--dim);font-size:14px;overflow-wrap:anywhere}
+aside h2{font-size:16px;margin:22px 0 8px}
+aside ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+aside li p{margin:0;color:var(--dim);font-size:14px;line-height:1.4}
+aside svg{width:100%;display:block}
+aside svg text{fill:var(--dim);font:11.5px system-ui,sans-serif}
+aside details{margin-top:10px}aside summary{cursor:pointer;color:var(--dim);font-size:14px;margin-bottom:8px}
+.meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.none{color:var(--dim);font-size:14px;margin:0}
+.settings{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.settings button[aria-pressed=true]{border-color:var(--gold);background:#2a2720}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0}dialog::backdrop{background:#000a}
+#map{width:calc(100vw - 32px);height:calc(100vh - 32px);max-width:none;max-height:none}#map[open]{display:flex;flex-direction:column}
+#map .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line)}
+#map iframe{flex:1;width:100%;border:0;min-height:0}
+#gen{width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 32px)}#gen form{padding:22px}
+#gen fieldset{border:0;padding:0;margin:18px 0 0}#gen legend{padding:0;font-weight:600;margin-bottom:8px}
+#gen .checks{display:flex;flex-wrap:wrap;gap:6px 18px}#gen .check{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.main{background:var(--gold);border-color:var(--gold);color:#14161b;font-weight:600}.main:hover{background:#f0cc78}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}.top h2{margin:0}.rolls{display:flex;gap:6px}.rolls button{font-size:14px;padding:3px 10px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 26px}.cast button{text-align:left;padding:14px;border-radius:8px;background:var(--panel)}.cast strong,.cast span{display:block}.cast span{font-size:14px;color:var(--dim);margin-top:4px}
+.chip .open{padding:4px 2px}
+@media(max-width:980px){#page{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}#page{padding:14px}}
+</style></head><body>
+<div id="bar"><h1><a class="home" href="index.html" title="All Word Atlas tools">Word Atlas</a> Character maker</h1>
+<select id="who" aria-label="Choose a character"></select>
+<button id="new">New</button><button id="make">Generate</button><button id="copy">Duplicate</button><button id="delete">Delete</button><button id="undo" hidden>Undo</button>
+<button id="open">Open file</button><button id="save">Save file</button><button id="saveall">Save all</button><button id="rpg">Copy for RPG</button>
+<input id="file" type="file" accept=".json,application/json" hidden><span id="status" role="status"></span></div>
+<div id="page"><main>
+<div id="tabs" role="tablist"><button id="tab-person" role="tab" aria-controls="form">The person</button><button id="tab-setting" role="tab" aria-controls="form">The setting</button><button id="tab-cast" role="tab" aria-controls="form">Everyone</button></div>
+<div id="form" role="tabpanel"></div></main>
+<aside aria-label="Character reading"><div id="id"></div><div id="reading"></div></aside></div>
+<dialog id="map" aria-label="Personality map"><div class="head"><strong id="mapname"></strong><button id="mapclose">Done</button></div><iframe id="mapframe" title="Personality map"></iframe></dialog>
+<dialog id="gen" aria-labelledby="gentitle"><form id="genform" method="dialog"></form></dialog>
+<script>
+/*CORE*/
+const MAP=__MAP__,DATA=__DATA__,SAMPLE=__SAMPLE__,KEY='character-maker-v1',$=i=>document.getElementById(i);
+let chars=[],cur=0,tab='person',canStore=true;
+const C=()=>chars[cur],L=id=>DATA.traits[id].label,W=id=>DATA.work[id].label;
+function h(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+let n=0;const uid=()=>'f'+(++n),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const say=t=>{$('status').textContent=t};
+const title=c=>c.name.trim()||c.nick.trim()||'Unnamed character';
+
+// ---------- Saving ----------
+function store(quiet){try{localStorage.setItem(KEY,JSON.stringify({chars,cur}));canStore=true;if(quiet!==true)say('Saved in this browser')}catch{canStore=false;say("This browser can't keep characters. Use Save file before closing.")}}
+function load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+  chars=(Array.isArray(saved?.chars)?saved.chars:[]).map(x=>tidy(x,DATA).character);cur=Number.isInteger(saved?.cur)&&chars[saved.cur]?saved.cur:0;
+  if(!chars.length)chars=[tidy(SAMPLE,DATA).character];for(const c of chars)c.id??=newId()}
+let timer=0,undo=null;
+function changed(keepUndo){if(keepUndo!==true){undo=null;$('undo').hidden=true}reading();say('Saving…');clearTimeout(timer);timer=setTimeout(()=>{timer=0;store(keepUndo===true)},250)}
+function flush(){if(timer){clearTimeout(timer);timer=0;store()}}
+window.addEventListener('pagehide',flush);
+window.addEventListener('storage',e=>{if(e.key===KEY){clearTimeout(timer);timer=0;load();render();say('Updated from another tab')}}); // keeps two open tabs from overwriting each other
+
+// ---------- Fields ----------
+function field(f,obj){const id=uid(),put=v=>{setPath(obj,f.path,v);changed();if(f.path==='name'||f.path==='nick')names()};
+  if(f.type==='text'||f.type==='long'){const hint=f.path==='inner.wants'||f.path==='inner.fears'?archHint(f.path.slice(6)):f.hint;
+    return h('div',{class:f.type==='long'?'wide':''},h('label',{for:id},f.label),h(f.type==='long'?'textarea':'input',{id,value:getPath(obj,f.path),placeholder:hint,'data-hint':f.path,oninput:e=>put(e.target.value)}))}
+  if(f.type==='list')return listField(f,obj);
+  return groupField(f,obj)}
+function archHint(k){const a=read(C(),DATA).archetype;return a?`${DATA.archetypes[a].label}: ${DATA.archetypes[a][k]}`:''}
+function listField(f,obj){const box=h('div',{class:'items'}),list=()=>getPath(obj,f.path);
+  const draw=focus=>{box.replaceChildren(...list().map((v,i)=>h('div',{class:'item'},h('input',{value:v,'aria-label':`${f.label} ${i+1}`,oninput:e=>{list()[i]=e.target.value;changed()},onchange:e=>{if(!e.target.value.trim()){list().splice(i,1);changed();draw()}}}),
+      h('button',{type:'button','aria-label':`Remove ${v}`,onclick:()=>{list().splice(i,1);changed();draw(true)}},'Remove'))),
+    h('input',{'aria-label':`Add to ${f.label}`,placeholder:list().length?'Add another, then press Enter':'Type one, then press Enter',onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();add(e.target,true)}},onchange:e=>add(e.target,false)}));if(focus)box.lastChild.focus()};
+  const add=(input,focus)=>{const v=input.value.trim();if(!v)return;input.value='';list().push(v);changed();draw(focus)};
+  draw();return h('div',{class:'wide'},h('div',{class:'label'},f.label),box)}
+function groupField(f,obj){const box=h('div',{class:'wide'}),list=()=>getPath(obj,f.path);
+  const draw=()=>box.replaceChildren(...list().map((item,i)=>h('div',{class:'card'},h('div',{class:'grid'},f.fields.map(x=>field(x,item))),
+      h('button',{type:'button',onclick:()=>{if(Object.values(item).some(v=>v.length)&&!confirm(`Remove ${item.name.trim()||'this entry'}?`))return;list().splice(i,1);changed();draw()}},'Remove'))),
+    h('button',{type:'button',onclick:()=>{const blank={};for(const x of f.fields)blank[x.path]=x.type==='list'?[]:'';list().push(blank);changed();draw();box.querySelectorAll('.card')[list().length-1]?.querySelector('input')?.focus()}},`Add ${f.label.toLowerCase()}`));
+  draw();return box}
+
+// ---------- The map ----------
+let refreshTraits=()=>{},mapReady=false,mapGoal=null;
+const tell=m=>$('mapframe').contentWindow?.postMessage({to:'personality-map',...m},'*'),shortName=()=>C().nick.trim()||C().name.trim().split(/\s+/)[0]||'this character';
+function pushMap(){if(!$('map').open)return;const n=C().traits.length;$('mapname').textContent=`${title(C())}, ${n} ${n===1?'trait':'traits'}`;if(mapReady)tell({type:'character',name:shortName(),traits:C().traits.map(t=>t.id)})}
+function openMap(id){mapGoal=id?{type:'open',id}:{type:'map'};if(!$('mapframe').hasAttribute('srcdoc'))$('mapframe').setAttribute('srcdoc',MAP);$('map').showModal();pushMap();if(mapReady)tell(mapGoal)}
+window.addEventListener('message',e=>{if(e.source!==$('mapframe').contentWindow||e.data?.from!=='personality-map')return;const m=e.data;
+  if(m.type==='ready'){mapReady=true;pushMap();if(mapGoal)tell(mapGoal)}
+  if(m.type==='toggle'&&Object.hasOwn(DATA.traits,m.id)){const l=C().traits,i=l.findIndex(t=>t.id===m.id);i<0?l.push({id:m.id,defining:false}):l.splice(i,1);changed();refreshTraits();refreshChoices()}});
+$('mapclose').addEventListener('click',()=>$('map').close());
+
+// ---------- Personality ----------
+function traitsField(){const chosen=h('div',{class:'chips'}),results=h('div',{class:'chips'}),more=h('div',{class:'picker'});
+  const search=h('input',{type:'search',placeholder:`Search ${Object.keys(DATA.traits).length} traits`,'aria-label':'Search personality traits',oninput:()=>find(),onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();const id=matches()[0];if(id)add(id)}}});
+  const has=id=>C().traits.some(t=>t.id===id),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const matches=()=>{const q=norm(search.value.trim());if(!q)return[];
+    return Object.entries(DATA.traits).filter(([id])=>!has(id)).map(([id,t])=>{const w=[t.label,...t.aliases].map(norm);return[id,w.some(x=>x===q)?0:w.some(x=>x.startsWith(q))?1:w.some(x=>x.includes(q))?2:9]}).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).slice(0,16).map(x=>x[0])};
+  const addButton=id=>h('button',{type:'button',class:'add',onclick:()=>add(id)},L(id));
+  const find=()=>{const m=matches();results.replaceChildren(...(m.length?m.map(addButton):search.value.trim()?[h('p',{class:'none'},has(findTrait(search.value,DATA))?'They already have that one.':'No traits match that.')]:[]))};
+  const add=id=>{C().traits.push({id,defining:false});search.value='';changed();draw();refreshChoices();search.focus()};
+  const draw=()=>{const c=C();chosen.replaceChildren(...(c.traits.length?c.traits.map((t,i)=>h('span',{class:'chip'+(t.defining?' defining':'')},
+      h('button',{type:'button',class:'star','aria-pressed':String(t.defining),'aria-label':`${L(t.id)} is a defining trait`,title:'Mark as a defining trait',onclick:()=>{t.defining=!t.defining;changed();draw();refreshChoices();chosen.children[i]?.querySelector('.star')?.focus()}},t.defining?'★':'☆'),
+      h('button',{type:'button',class:'open',title:'See it on the map',onclick:()=>openMap(t.id)},L(t.id)),h('button',{type:'button',class:'x','aria-label':`Remove ${L(t.id)}`,onclick:()=>{c.traits.splice(i,1);changed();draw();refreshChoices();search.focus()}},'×'))):[h('p',{class:'none'},'No traits yet. Search for the first one below.')]));
+    find();const set=(name,kind)=>{const s=suggest(c,kind,DATA);return s.length?h('div',{},h('div',{class:'label'},name),h('div',{class:'chips'},s.map(addButton))):null};
+    more.replaceChildren(...[set('Goes well with who they are','complementary'),set('Pulls against who they are','opposing')].filter(Boolean))};
+  refreshTraits=draw;draw();return h('div',{},h('p',{class:'lead'},'Star the traits that define them. Those count double in the reading, and stay put when you reroll. Select a name to see it on the map.'),h('button',{type:'button',style:'margin-top:12px',onclick:()=>openMap()},'Explore the personality map'),h('div',{style:'margin:12px 0'},chosen),search,h('div',{style:'margin-top:8px'},results),more)}
+
+// ---------- Work, clothing and resources ----------
+const WORDS={work:['Suits','Grates on','What their work is like, not what it is called. The job title belongs to the setting. Each choice shows how many of their traits it suits or grates on.'],
+  clothing:['Expected from','Unexpected from','How they dress in any world. The actual garments can change with the setting. Each choice shows how many of their traits would lead you to expect it, or not.'],
+  resources:['In good hands with','Hard for','What they can draw on, whatever form it takes. Each choice shows how many of their traits would use it well or struggle with it.']};
+let refreshers=[];const refreshChoices=()=>refreshers.forEach(f=>f());
+function choices(kind){const[good,bad,lead]=WORDS[kind],items=DATA[kind],mine=()=>C()[kind].traits,chosen=h('div',{class:'chips'}),groups=h('div',{});
+  const count=n=>`${n} ${n===1?'trait':'traits'}`;
+  const label=id=>{const p=preview(C(),kind,id,DATA);return[p.fit?h('span',{class:'fit'},`${good} ${count(p.fit)}`):null,p.fit&&p.friction?h('br'):null,p.friction?h('span',{class:'friction'},`${bad} ${count(p.friction)}`):null].filter(Boolean)};
+  const toggle=id=>{const l=mine(),i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);changed();sync()};
+  const sync=()=>{chosen.replaceChildren(...(mine().length?mine().map(id=>h('span',{class:'chip'},h('span',{style:'padding-left:11px'},items[id].label),h('button',{type:'button',class:'x','aria-label':`Remove ${items[id].label}`,onclick:()=>toggle(id)},'×'))):[h('p',{class:'none'},'Nothing chosen yet. Open a group below.')]));
+    for(const b of groups.querySelectorAll('[data-item]'))b.setAttribute('aria-pressed',String(mine().includes(b.getAttribute('data-item'))));
+    for(const s of groups.querySelectorAll('[data-count]')){const n=mine().filter(id=>items[id].group===s.getAttribute('data-count')).length;s.textContent=n?`${n} chosen`:''}};
+  groups.append(...DATA.groups[kind].map(g=>h('details',{class:'group'},h('summary',{},g,h('span',{'data-count':g})),h('div',{class:'work'},Object.entries(items).filter(([,w])=>w.group===g).map(([id,w])=>
+    h('button',{type:'button','data-kind':kind,'data-item':id,'aria-pressed':'false',onclick:()=>toggle(id)},w.label,h('small',{},w.about),h('small',{'data-fit':id},label(id))))))));
+  refreshers.push(()=>{for(const e of groups.querySelectorAll('[data-fit]'))e.replaceChildren(...label(e.getAttribute('data-fit')))});
+  sync();return h('div',{style:'margin-bottom:16px'},h('p',{class:'lead'},lead),h('div',{style:'margin:12px 0'},chosen),groups)}
+// ---------- Lines and taboos ----------
+function taboosField(){const cards=h('div',{}),groups=h('div',{}),items=DATA.taboos,mine=()=>C().taboos;
+  const hint=id=>{const p=preview(C(),'taboos',id,DATA),c=n=>`${n} ${n===1?'trait':'traits'}`;return[p.fit?h('span',{class:'friction'},`Comes easily to ${c(p.fit)}`):null,p.fit&&p.friction?h('br'):null,p.friction?h('span',{class:'fit'},`Goes against ${c(p.friction)}`):null].filter(Boolean)};
+  const remove=t=>{if((t.who.trim()||t.why.trim()||t.name.trim())&&!confirm(`Remove "${tabooName(t,DATA)}" and what you wrote about it?`))return;mine().splice(mine().indexOf(t),1);changed();sync()};
+  const card=t=>{const a=uid(),b=uid(),w=uid(),d=uid(),o=uid(),whoLabel=h('label',{for:b}),whyLabel=h('label',{for:w}),words=()=>{whoLabel.textContent=STANCES[t.stance].who;whyLabel.textContent=STANCES[t.stance].why};words();
+    return h('div',{class:'card','data-taboo':t.id||'own'},t.id?h('h3',{},items[t.id].label,h('small',{class:'about'},items[t.id].about)):h('div',{style:'margin-bottom:12px'},h('label',{for:o},'The line, in your own words'),h('input',{id:o,value:t.name,oninput:e=>{t.name=e.target.value;changed()}})),
+      h('div',{class:'grid'},h('div',{},h('label',{for:a},'Would they do it?'),h('select',{id:a,onchange:e=>{t.stance=e.target.value;words();changed()}},Object.entries(STANCES).map(([k,s])=>h('option',{value:k,selected:t.stance===k},s.label)))),
+        h('div',{},whoLabel,h('input',{id:b,value:t.who,list:'people-names',oninput:e=>{t.who=e.target.value;changed()}})),
+        h('div',{class:'wide'},whyLabel,h('textarea',{id:w,value:t.why,oninput:e=>{t.why=e.target.value;changed()}}))),
+      h('label',{class:'check',for:d},h('input',{id:d,type:'checkbox',checked:t.done,onchange:e=>{t.done=e.target.checked;changed()}}),"They've already done it at least once"),
+      h('button',{type:'button',onclick:()=>remove(t)},'Remove'))};
+  const sync=()=>{cards.replaceChildren(...mine().map(card));if(!mine().length)cards.append(h('p',{class:'none'},'No lines drawn yet. Open a group below and pick one.'));
+    for(const b of groups.querySelectorAll('[data-item]'))b.setAttribute('aria-pressed',String(mine().some(t=>t.id===b.getAttribute('data-item'))));
+    for(const s of groups.querySelectorAll('[data-count]')){const n=mine().filter(t=>t.id&&items[t.id].group===s.getAttribute('data-count')).length;s.textContent=n?`${n} chosen`:''}};
+  const add=id=>{mine().push({id,name:'',stance:'exception',who:'',why:'',done:false});changed();sync();cards.lastElementChild.querySelector(id?'select':'input').focus()};
+  groups.append(...DATA.groups.taboos.map(g=>h('details',{class:'group'},h('summary',{},g,h('span',{'data-count':g})),h('div',{class:'work'},Object.entries(items).filter(([,w])=>w.group===g).map(([id,w])=>
+    h('button',{type:'button','data-kind':'taboos','data-item':id,'aria-pressed':'false',onclick:()=>{const t=mine().find(x=>x.id===id);t?remove(t):add(id)}},w.label,h('small',{},w.about),h('small',{'data-fit':id},hint(id))))))),h('button',{type:'button',style:'margin-top:12px',onclick:()=>add('')},'Write your own'));
+  refreshers.push(()=>{for(const e of groups.querySelectorAll('[data-fit]'))e.replaceChildren(...hint(e.getAttribute('data-fit')))});
+  const names=h('datalist',{id:'people-names'}),fill=()=>names.replaceChildren(...C().people.filter(p=>p.name.trim()).map(p=>h('option',{value:p.name.trim()})));fill();cards.addEventListener('focusin',fill);
+  sync();return h('div',{},h('p',{class:'lead'},'What they refuse to do, and who or what could change their mind. Each choice shows how many of their traits it comes easily to or goes against.'),names,h('div',{style:'margin:12px 0'},cards),groups)}
+function archetypeField(){const id=uid();return h('div',{style:'margin-bottom:14px'},h('label',{for:id},'Archetype'),h('select',{id,onchange:e=>{C().inner.archetype=e.target.value;changed()}},
+  h('option',{value:''},'Work it out from their traits'),Object.entries(DATA.archetypes).map(([k,a])=>h('option',{value:k,selected:C().inner.archetype===k},a.label))))}
+
+// ---------- Page ----------
+function names(){const opt=i=>h('option',{value:String(i),selected:i===cur},title(chars[i]));$('who').replaceChildren(...casts().flatMap(([k,l])=>k?[h('optgroup',{label:k},l.map(opt))]:l.map(opt)));$('who').value=String(cur)}
+function form(){const c=C(),custom={traits:traitsField,archetype:archetypeField,taboos:taboosField};for(const k of KINDS)custom[k]=()=>choices(k);refreshers=[];refreshTraits=()=>{};
+  for(const t of['person','setting','cast'])$('tab-'+t).setAttribute('aria-selected',String(t===tab));
+  const section=(s,obj)=>h('section',{},h('div',{class:'top'},h('h2',{},s.title),rolls(s)),s.custom?custom[s.custom]():null,s.fields?h('div',{class:'grid'},s.fields.map(f=>field(f,obj))):null);
+  if(tab==='person'){$('form').replaceChildren(h('p',{class:'lead'},'Who they are in any world. Leave anything blank.'),...PERSON.map(s=>section(s,c)));return}
+  if(tab==='cast')return castView();
+  const pick=h('div',{class:'settings'},c.settings.map((s,i)=>h('button',{type:'button','aria-pressed':String(i===c.setting),onclick:()=>{c.setting=i;changed();form()}},s.name.trim()||`Setting ${i+1}`)),
+    h('button',{type:'button',onclick:()=>{c.settings.push(newSetting());c.setting=c.settings.length-1;changed();form()}},'Add a setting'),
+    c.settings.length>1?h('button',{type:'button',onclick:()=>{if(!confirm(`Remove the setting "${c.settings[c.setting].name.trim()||'Setting '+(c.setting+1)}"?`))return;c.settings.splice(c.setting,1);c.setting=0;changed();form()}},'Remove this setting'):null);
+  $('form').replaceChildren(h('p',{class:'lead'},'Where this person lives and what they are called there. Add another setting to move them to a new world without changing who they are.'),pick,...SETTING.map(s=>section(s,c.settings[c.setting])))}
+
+// ---------- Generator ----------
+const casts=()=>{const m=new Map([['',[]]]);chars.forEach((c,i)=>{const k=c.cast.trim();m.has(k)?m.get(k).push(i):m.set(k,[i])});return[...m].filter(x=>x[1].length)};
+const newSeed=()=>Math.random().toString(36).slice(2,8);
+function remember(text){const was=JSON.stringify({chars,cur});return()=>{undo=was;$('undo').hidden=false;say(text)}}
+const PART={'Who they are':'who',Personality:'traits',Work:'work',Clothing:'clothing',Resources:'resources','Inner life':'inner',Body:'body',History:'history','What brings them joy':'joys','Lines and taboos':'taboos'};
+function rolls(s){const part=PART[s.title];if(!part)return null;const words=['who','inner','body','history','joys'].includes(part);
+  const go=blanks=>{const done=remember(`${s.title}: ${blanks?'blanks filled':'rerolled'}`);rollPart(C(),part,{seed:newSeed(),traits:Math.max(12,C().traits.length)},DATA,blanks);changed(true);names();form();done()};
+  return h('div',{class:'rolls'},words?h('button',{type:'button','data-roll':part+'-blanks',onclick:()=>go(true)},'Fill blanks'):null,h('button',{type:'button','data-roll':part,onclick:()=>go(false)},'Reroll'))}
+$('undo').addEventListener('click',()=>{if(!undo)return;const was=JSON.parse(undo);chars=was.chars;cur=was.cur;undo=null;$('undo').hidden=true;render();store();say('Undone')});
+function castView(){$('form').replaceChildren(...casts().flatMap(([k,l])=>[h('div',{class:'top',style:'margin-top:20px'},h('h2',{},k||'On their own'),k?h('div',{class:'rolls'},h('button',{type:'button',onclick:()=>{if(!confirm(`Delete all ${l.length} people in "${k}"?`))return;const done=remember(`Deleted ${k}`);const keep=C();chars=chars.filter(c=>c.cast.trim()!==k);if(!chars.length)chars.push(blank());cur=Math.max(0,chars.indexOf(keep));changed(true);render();done()}},'Delete this cast')):null),
+  h('div',{class:'cast'},l.map(i=>{const c=chars[i],r=read(c,DATA),t=r.tensions[0],star=c.traits.filter(x=>x.defining);return h('button',{type:'button','data-char':String(i),onclick:()=>{tab='person';show(i);window.scrollTo?.(0,0)}},h('strong',{},title(c)),h('span',{style:'color:var(--gold)'},r.archetype?DATA.archetypes[r.archetype].label:'No archetype yet'),
+    star.length?h('span',{},star.map(x=>L(x.id)).join(', ')):null,t?h('span',{},`Torn between ${L(t.a).toLowerCase()} and ${L(t.b).toLowerCase()}`):null,r.work.friction!=null?h('span',{},`${r.work.friction}% friction with their work`):null)}))]))}
+const choice=(name,label,opts,now)=>{const id=uid();return h('div',{},h('label',{for:id},label),h('select',{id,name},opts.map(([v,t])=>h('option',{value:v,selected:v===now},t))))};
+const entry=(name,label,value,x={})=>{const id=uid();return h('div',{},h('label',{for:id},label),h('input',{id,name,value,...x}))};
+const PARTS={work:'Work',clothing:'Clothing',resources:'Resources',taboos:'Lines and taboos',inner:'Inner life',body:'Body',history:'History',joys:'Joys',people:'Relationships with each other'};
+function openGen(){const o=DEFAULTS,used=casts().map(x=>x[0]);let n=1;while(used.includes(`Cast ${n}`))n++;const level=[['low','Low'],['some','Some'],['high','High']];
+  $('genform').replaceChildren(h('h2',{id:'gentitle'},'Generate characters'),h('p',{class:'lead'},'New people are added next to the ones you have. Nothing is replaced.'),
+    h('div',{class:'grid',style:'margin-top:14px'},entry('count','How many (1 to 24)',String(o.count),{type:'number',min:'1',max:'24'}),entry('cast','Name this cast',`Cast ${n}`),
+      choice('archetype','Archetypes',[['any','A spread of all 12'],...Object.entries(DATA.archetypes).map(([k,a])=>[k,`All ${a.label.replace('The ','')}`])],'any'),choice('traits','Personality traits each',[['7','A few (7)'],['12','Several (12)'],['18','Many (18)']],'12'),
+      choice('conflict','Conflict within themselves',level,o.conflict),choice('friction','Friction with their work',level,o.friction),
+      choice('tone','Character',[['virtuous','Mostly good'],['mixed','Mixed'],['flawed','Deeply flawed']],o.tone),choice('names','Names',[['everyday','Everyday names'],['invented','Invented names'],['none','Leave blank']],o.names),
+      entry('setting','Setting name (optional)',''),entry('seed','Seed (optional)','',{placeholder:'Same seed and choices, same people'})),
+    h('fieldset',{},h('legend',{},'Also fill in'),h('div',{class:'checks'},Object.entries(PARTS).map(([k,t])=>{const id=uid();return h('label',{class:'check',for:id},h('input',{id,type:'checkbox',name:'part-'+k,checked:true}),t)}))),
+    h('div',{class:'actions'},h('button',{type:'button',class:'main',id:'gengo',onclick:makeCast},'Generate'),h('button',{type:'button',onclick:()=>$('gen').close()},'Cancel')));$('gen').showModal()}
+function makeCast(){const g=n=>$('genform').querySelector(`[name="${n}"]`),o={parts:{}};for(const k of['count','cast','archetype','traits','conflict','friction','tone','names','setting','seed'])o[k]=g(k).value.trim();for(const k in PARTS)o.parts[k]=g('part-'+k).checked;
+  o.seed=o.seed||newSeed();const made=generateCast(o,DATA),done=remember(`Added ${made.length} ${made.length===1?'person':'people'}. Seed: ${o.seed}`);for(const c of made)c.id=newId();const first=chars.length;chars.push(...made);cur=first;tab='cast';$('gen').close();changed(true);render();done()}
+$('make').addEventListener('click',openGen);
+
+// ---------- Reading ----------
+function wheel(r){const NS='http://www.w3.org/2000/svg',s=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;return e};
+  const ids=Object.keys(DATA.archetypes),share=Object.fromEntries(r.archetypes.map(a=>[a.id,a.share])),at=(i,d)=>{const q=2*Math.PI*i/12-Math.PI/2;return[190+d*Math.cos(q),150+d*Math.sin(q)]};
+  const svg=s('svg',{viewBox:'0 0 380 300',role:'img','aria-label':'Closest archetypes: '+r.archetypes.slice(0,3).map(a=>DATA.archetypes[a.id].label).join(', ')});
+  for(const d of[40,75,110])svg.append(s('circle',{cx:190,cy:150,r:d,fill:'none',stroke:'#323743'}));
+  svg.append(s('polygon',{points:ids.map((a,i)=>at(i,6+104*share[a]).map(v=>v.toFixed(1)).join()).join(' '),fill:'#e0b85c','fill-opacity':.25,stroke:'#e0b85c','stroke-width':2,'stroke-linejoin':'round'}));
+  ids.forEach((a,i)=>{const[x,y]=at(i,124);svg.append(s('text',{x,y:y+4,'text-anchor':Math.abs(x-190)<8?'middle':x>190?'start':'end',style:a===r.archetype?'fill:#e0b85c;font-weight:600':''},DATA.archetypes[a].label.replace('The ','')))});return svg}
+function reading(){pushMap();const c=C(),r=read(c,DATA),s=c.settings[c.setting],a=r.archetype&&DATA.archetypes[r.archetype];
+  const initials=title(c)==='Unnamed character'?'?':title(c).split(/\s+/).map(w=>[...w][0]).slice(0,2).join('').toUpperCase();
+  $('id').replaceChildren(h('div',{id:'face','aria-hidden':'true'},initials),h('div',{},h('strong',{},title(c)),h('div',{},[c.age.trim(),s.being.trim(),s.role.trim()].filter(Boolean).join(', ')),h('div',{},s.name.trim()),a?h('div',{style:'color:var(--gold)'},a.label):null));
+  for(const k of['wants','fears']){const e=document.querySelector(`[data-hint="inner.${k}"]`);if(e)e.setAttribute('placeholder',archHint(k))}
+  const strain=l=>[l.done?'They say never, but they have already done it.':'',l.work.length?`Their work can ask this of them: ${l.work.map(W).join(', ')}.`:'',l.pull?explain(l.pull,DATA):''].filter(Boolean).join(' ');
+  const row=(head,text)=>h('li',{},h('div',{},head),h('p',{},text)),list=(rows,none)=>{if(!rows.length)return[h('p',{class:'none'},none)];const cut=5;return[h('ul',{},rows.slice(0,cut)),rows.length>cut?h('details',{},h('summary',{},`Show ${rows.length-cut} more`),h('ul',{},rows.slice(cut))):null].filter(Boolean)};
+  const tension=r.tensions.map(t=>row(`${L(t.a)} and ${L(t.b)}`,explainTension(t,DATA))),pair=x=>row(`${L(x.trait)} and ${x.kind==='work'?W(x.item):DATA[x.kind][x.item].label.toLowerCase()}`,explain(x,DATA)),w=r.work,worked=c.work.traits.length&&c.traits.length;
+  $('reading').replaceChildren(...[
+    c.traits.length?wheel(r):null,
+    h('h2',{},'At odds with themselves'),...list(tension,c.traits.length<2?'Add a few personality traits to see what pulls against what.':'Nothing here pulls against anything else. Try adding a trait from "Pulls against who they are".'),
+    h('h2',{},'At odds with their work'),
+    w.friction!=null?h('div',{style:'margin-bottom:10px'},h('div',{class:'meter','aria-hidden':'true'},h('div',{style:`width:${100-w.friction}%;background:var(--green)`}),h('div',{style:`width:${w.friction}%;background:var(--red)`})),h('p',{class:'none'},`${100-w.friction}% fit, ${w.friction}% friction`)):null,
+    ...list(w.frictions.map(pair),worked?'Nothing about this work grates on them.':'Choose personality and work traits to see where they clash.'),
+    ...(w.fits.length?[h('h2',{},'Why they are good at it'),...list(w.fits.map(pair),'')]:[]),
+    ...(r.lines.length?[h('h2',{},'Lines under pressure'),...list(r.lines.map(l=>row(`${tabooName(l.taboo,DATA)}: ${STANCES[l.taboo.stance].label.toLowerCase()}`,strain(l))),'')]:[]),
+    ...(r.clothing.frictions.length?[h('h2',{},'Dressed against type'),...list(r.clothing.frictions.map(pair),'')]:[]),
+    ...(r.resources.frictions.length?[h('h2',{},'Resources they struggle with'),...list(r.resources.frictions.map(pair),'')]:[]),
+    ...(r.marks.length?[h('h2',{},'What the work does to people'),...list([...r.marks.filter(m=>m.already).map(m=>row(L(m.trait),`It already shows. Comes from: ${m.from.map(W).join(', ')}.`)),...r.marks.filter(m=>!m.already).map(m=>row(L(m.trait),`Could be next. Comes from: ${m.from.map(W).join(', ')}.`))],'')]:[]),
+  ].filter(Boolean))}
+function render(){names();form();reading()}
+
+// ---------- Top bar ----------
+const show=i=>{cur=i;undo=null;$('undo').hidden=true;render();store()},blank=()=>{const c=tidy({},DATA).character;c.id=newId();return c};
+$('who').addEventListener('change',e=>show(+e.target.value));
+$('new').addEventListener('click',()=>{chars.push(blank());tab='person';show(chars.length-1);$('form').querySelector('input')?.focus()});
+$('copy').addEventListener('click',()=>{const c=tidy(JSON.parse(JSON.stringify(C())),DATA).character;c.id=newId();c.name=`${title(c)} (copy)`;chars.push(c);show(chars.length-1)});
+$('delete').addEventListener('click',()=>{if(!confirm(`Delete ${title(C())}? This can't be undone.`))return;chars.splice(cur,1);if(!chars.length)chars.push(blank());show(Math.min(cur,chars.length-1))});
+$('open').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{let raw=JSON.parse(await f.text());
+    if(Array.isArray(raw?.characters)){const all=raw.characters.filter(x=>x&&typeof x==='object').map(x=>tidy(x,DATA).character);if(!all.length)throw 0;for(const c of all)c.id=newId();chars.push(...all);tab='cast';show(chars.length-all.length);say(`Opened ${all.length} characters`);return}
+    if(!raw||typeof raw!=='object'||Array.isArray(raw)||!('traits'in raw||'name'in raw))throw 0;const{character:c,dropped}=tidy(raw,DATA);c.id=newId();chars.push(c);show(chars.length-1);say(dropped.length?`Opened. Skipped unknown traits: ${dropped.join(', ')}`:`Opened ${title(c)}`)}
+  catch{say("That file isn't a character saved from this page.")}});
+$('save').addEventListener('click',()=>download(C(),title(C())));
+$('saveall').addEventListener('click',()=>download({characters:chars},'all-characters'));
+function download(what,name){const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(what,null,2)],{type:'application/json'})),download:(name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'character')+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('Saved to your downloads')}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=h('textarea',{value:t,style:'position:fixed;opacity:0'});document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
+$('rpg').addEventListener('click',async()=>{say(await copyText(toRpg(C(),DATA))?'Copied. Paste it into your RPG tool.':"Couldn't copy. Your browser blocked it.")});
+for(const t of['person','setting','cast'])$('tab-'+t).addEventListener('click',()=>{tab=t;form()});
+load();render();
+</script></body></html>

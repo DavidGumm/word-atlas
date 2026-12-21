@@ -1,0 +1,190 @@
+{
+  "name": "Alex Yilmaz",
+  "nick": "Alex",
+  "age": "42",
+  "gender": "woman",
+  "work": {
+    "notes": "",
+    "traits": [
+      "making",
+      "physically-punishing",
+      "giving-orders",
+      "deep-study",
+      "winning-people-over",
+      "respected"
+    ]
+  },
+  "clothing": {
+    "notes": "",
+    "traits": [
+      "brand-new",
+      "full-of-pockets",
+      "bright",
+      "meant-to-intimidate"
+    ]
+  },
+  "resources": {
+    "notes": "",
+    "traits": [
+      "something-inherited",
+      "something-stolen",
+      "a-mentor",
+      "time"
+    ]
+  },
+  "inner": {
+    "wants": "To make one thing that is as good as it was in their head.",
+    "fears": "That it was only ever clever.",
+    "secret": "They stole the thing everyone is looking for.",
+    "lie": "If I stop being useful, they will leave.",
+    "contradiction": "They are shy and flirtatious, and have never seen the problem.",
+    "breaking": "Finding out it was never an accident.",
+    "habits": [
+      "touches wood for luck",
+      "straightens things that aren't theirs"
+    ],
+    "voice": "Formal with strangers, filthy with friends.",
+    "archetype": ""
+  },
+  "body": {
+    "eyes": [
+      "amber"
+    ],
+    "skin": [
+      "weathered"
+    ],
+    "hair": [
+      "fair"
+    ],
+    "height": "a little under average",
+    "build": [
+      "heavyset"
+    ],
+    "marks": [],
+    "notes": ""
+  },
+  "history": {
+    "upbringing": "Grew up comfortable, and only later learned who paid for it.",
+    "turning": "They broke a promise, and nobody noticed but them.",
+    "status": "married",
+    "love": "It started as a favor, and neither of them has brought it up since."
+  },
+  "joys": {
+    "items": [
+      "strong drink and weak company",
+      "cooking for too many people",
+      "dancing badly",
+      "a good enemy"
+    ],
+    "notes": ""
+  },
+  "people": [],
+  "version": 1,
+  "cast": "",
+  "id": "example",
+  "traits": [
+    {
+      "id": "creative",
+      "defining": true
+    },
+    {
+      "id": "ingenious",
+      "defining": true
+    },
+    {
+      "id": "innovative",
+      "defining": false
+    },
+    {
+      "id": "impractical",
+      "defining": false
+    },
+    {
+      "id": "obsessive",
+      "defining": false
+    },
+    {
+      "id": "meticulous",
+      "defining": false
+    },
+    {
+      "id": "shy",
+      "defining": false
+    },
+    {
+      "id": "resourceful",
+      "defining": false
+    },
+    {
+      "id": "pretentious",
+      "defining": false
+    },
+    {
+      "id": "depressed",
+      "defining": false
+    },
+    {
+      "id": "flirtatious",
+      "defining": true
+    },
+    {
+      "id": "easily-distracted",
+      "defining": false
+    }
+  ],
+  "taboos": [
+    {
+      "id": "trading-one-life-for-many",
+      "name": "",
+      "stance": "reluctant",
+      "who": "a child",
+      "why": "They would never talk about it, and everyone would know.",
+      "done": true
+    },
+    {
+      "id": "lying",
+      "name": "",
+      "stance": "reluctant",
+      "who": "someone who can't defend themselves",
+      "why": "The good opinion of the one person who matters.",
+      "done": true
+    },
+    {
+      "id": "destroying-the-irreplaceable",
+      "name": "",
+      "stance": "reluctant",
+      "who": "a cause they believe in",
+      "why": "Another piece of who they meant to be.",
+      "done": true
+    },
+    {
+      "id": "leaving-someone-behind",
+      "name": "",
+      "stance": "exception",
+      "who": "someone who once saved them",
+      "why": "They would want someone to do it for them.",
+      "done": false
+    },
+    {
+      "id": "manipulating-someone",
+      "name": "",
+      "stance": "reluctant",
+      "who": "someone who once saved them",
+      "why": "The good opinion of the one person who matters.",
+      "done": false
+    }
+  ],
+  "settings": [
+    {
+      "name": "",
+      "being": "",
+      "home": "",
+      "notes": "",
+      "role": "",
+      "roleNotes": "",
+      "past": [],
+      "pastNotes": ""
+    }
+  ],
+  "setting": 0
+}

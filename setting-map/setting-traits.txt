@@ -1,0 +1,577 @@
+# Setting trait source. Edit this, then run: node build.mjs
+#
+# Trait line:  Name (alias; alias) | feel+intensity | + goes well with | ! opposes | = similar (optional)
+#   feel: + inviting, 0 neutral or double-edged, - harsh     intensity: 1 mild, 2 marked, 3 extreme
+#   Similar links come from the two thesauruses, and so do extra opposites. What you write here always wins.
+#   Links are two-way, so each one only needs writing once. Add *1 to *5 to pin a strength, e.g. ! Lawless*5
+#   x = not related. This blocks a thesaurus link that comes from the wrong sense of a word, e.g. Cramped | x Fanatical
+# Group line: ## id / Label / id of the opposing group
+
+## order / Law & Order / lawless
+Orderly | +1 | + Prosperous, Guarded | ! Chaotic*5, Unruly
+Lawful | +1 | + Peaceful, Civilized | ! Lawless*5, Criminal | x Realistic, Pure, Natural
+Regulated | 01 | + Industrial | ! Ungoverned, Freewheeling | = Lawful, Bureaucratic
+Disciplined | 02 | + Austere | ! Unruly, Decadent | x Tolerant, Long-lived, Narrow, Cramped, Confined
+Bureaucratic | -1 | + Corrupt, Stagnant, Urban | ! Anarchic, Freewheeling
+Hierarchical | 02 | + Ceremonial | ! Egalitarian | = Feudal, Aristocratic
+Feudal | 02 | + Agrarian, Chivalrous, Medieval | ! Democratic, Egalitarian
+Imperial | 02 | + Grand, Cosmopolitan | ! Independent, Tribal
+Ceremonial | 01 | + Sacred, Courtly | ! Freewheeling
+Traditional | 01 | + Devout, Rural, Insular | ! Progressive*5, Experimental
+Stable | +1 | + Prosperous, Long-lived | ! Volatile*5, Turbulent
+Systematic | 01 | + Automated | ! Haphazard
+Chivalrous | +2 | + Warlike, Courtly | ! Ruthless, Treacherous
+
+## lawless / Lawlessness / order
+Lawless | -3 | + Remote, Dangerous, Rugged | ! Orderly
+Chaotic | -2 | + War-torn, Bustling | ! Stable | x Misty, Shadowy, Featureless
+Anarchic | -3 | + Ruined, Free | ! Imperial, Authoritarian | x Featureless, Stormy
+Unruly | -1 | + Lively, Crowded | ! Lawful
+Turbulent | -2 | + Revolutionary, Stormy | ! Tranquil
+Volatile | -2 | + Divided, Volcanic | ! Regulated
+Haphazard | 01 | + Bustling, Ramshackle | ! Orderly
+Ungoverned | 02 | + Wild, Remote | ! Bureaucratic
+Criminal | -2 | + Glamorous, Nocturnal, Shady | ! Innocent | x Foul
+Piratical | -2 | + Coastal, Adventurous | ! Regulated | = Lawless, Criminal
+Freewheeling | 01 | + Lively, Entrepreneurial | ! Traditional | x Self-sufficient, Neutral
+Riotous | -2 | + Festive, Overcrowded | ! Disciplined, Quiet
+Ruthless | -3 | + Competitive, Prosperous | ! Compassionate | x Uncivilized, Untamed
+
+## peace / Peace & Calm / war
+Peaceful | +2 | + Rural, Prosperous | ! Warlike*5, Violent | x Tame
+Tranquil | +2 | + Pastoral, Secluded | ! Riotous, Frantic
+Serene | +2 | + Sacred, Moonlit, Snowy | ! Frantic, Tense
+Quiet | +1 | + Ordinary, Snowy, Eerie | ! Noisy*5 | x Underground
+Sleepy | +1 | + Rural, Insular, Sun-drenched | ! Bustling
+Idyllic | +3 | + Pastoral, Doomed, Innocent | ! Dystopian, War-torn | x Orderly
+Harmonious | +2 | + Egalitarian, Spiritual | ! Divided*5, Warring | x Systematic, Pure, Uniform
+Neutral | 01 | + Prosperous, Cosmopolitan, Fortified | ! Partisan | x Snowy, Self-sufficient, Stagnant
+Pacifist | +2 | + Devout, Defenseless | ! Militaristic*5
+Restful | +1 | + Leafy, Sheltered | ! Embattled
+Diplomatic | +1 | + Tense, Cosmopolitan | ! Belligerent | = Neutral, Courtly | x Ingenious, Strategic
+Gentle | +1 | + Green, Misty | ! Violent, Savage | x Lazy
+
+## war / War & Strife / peace
+Warlike | -2 | + Proud, Tribal | ! Pacifist
+War-torn | -3 | + Ruined, Heroic | ! Peaceful*5 | = Embattled, Shattered
+Violent | -3 | + Lawless, Impoverished | ! Harmonious
+Militaristic | -2 | + Orderly, Patriotic | ! Peaceful | = Warlike, Disciplined
+Embattled | -2 | + Fortified, Heroic | ! Tranquil | = Besieged, Warring
+Besieged | -3 | + Walled, Hungry, Defiant | ! Safe, Peaceful
+Warring | -3 | + Feudal, Divided | ! Neutral
+Belligerent | -2 | + Patriotic | ! Peaceful
+Divided | -2 | + Walled, Multicultural | ! United
+Partisan | -1 | + Patriotic, Suspicious | ! Harmonious | x Underground
+Tense | -1 | + Surveilled, Claustrophobic | ! Restful
+Frantic | -1 | + Crowded, Competitive | ! Sleepy
+Expansionist | -2 | + Advanced, Maritime | ! Neutral | = Imperial, Belligerent
+Bloody | -3 | + Revolutionary | ! Gentle | x Uncivilized, Untamed, Infernal, Cursed
+
+## plenty / Plenty / scarcity
+Prosperous | +2 | + Complacent, Mercantile | ! Impoverished*5
+Wealthy | +2 | + Exclusive, Guarded | ! Poor*5
+Abundant | +2 | + Exploited, Tropical | ! Scarce*5 | x Riotous, Opulent
+Fertile | +2 | + Agrarian, Riverside, Contested | ! Barren*5 | x Riotous, Opulent, Lavish, Ingenious
+Bountiful | +2 | + Festive, Pastoral | ! Starving | x Riotous, Opulent, Hospitable
+Agrarian (Farming) | +1 | + Superstitious, Humble | ! Industrial*5, Urban
+Mercantile | 01 | + Bustling, Maritime | ! Self-sufficient | = Entrepreneurial, Capitalist
+Entrepreneurial | +1 | + Competitive, Urban | ! Stagnant | = Innovative, Capitalist
+Self-sufficient | +1 | + Rural, Remote | ! Dependent | = Independent, Sturdy
+Resource-rich | +1 | + Exploited, Remote, Contested | ! Depleted*5 | = Abundant, Fertile
+Generous | +1 | + Festive, Poor | ! Miserly | x Opulent, Teeming, Tolerant
+Well-fed | +1 | + Complacent, Safe | ! Hungry*5 | = Bountiful, Healthy
+
+## scarcity / Scarcity / plenty
+Impoverished | -2 | + Proud, Exploited | ! Wealthy | x Narrow, Small
+Poor | -1 | + Close-knit, Crowded | ! Prosperous | x Small, Sparse, Withered
+Scarce (Rationed) | -2 | + Regulated, Besieged | ! Bountiful
+Hungry | -2 | + Desperate, Wintry | ! Bountiful
+Starving | -3 | + Besieged, Plague-ridden | ! Well-fed | = Hungry, Desperate
+Barren | -2 | + Windswept, Vast | ! Lush*5 | x Innocent, Free, Mundane
+Depleted | -2 | + Industrial, Abandoned | ! Abundant | = Scarce, Barren
+Austere | 01 | + Mountainous | ! Opulent, Lavish | x Homely, Small, Rugged
+Miserly | -1 | + Wealthy, Cold | ! Hospitable | x Sparse, Narrow, Small, Cheap
+Dependent | -1 | + Colonized, Remote | ! Independent*5 | x Partisan, Naive, Open, Innocent
+Indebted | -1 | + Feudal, Exploited | ! Free | = Dependent, Poor
+Desperate | -3 | + Lawless, Ingenious | ! Complacent | x Heroic, Wild
+Subsistence | -1 | + Agrarian, Close-knit, Primitive | ! Opulent
+
+## grandeur / Grandeur / squalor
+Grand | +2 | + Ancient, Ceremonial | ! Humble, Shabby | x Lush, Idealistic, Heroic, Healthy
+Opulent | +2 | + Decadent, Corrupt | ! Squalid*5
+Majestic | +3 | + Mountainous, Sacred | ! Shabby | x Timeless
+Magnificent | +3 | + Doomed, Ancient | ! Wretched
+Palatial | +2 | + Courtly, Guarded | ! Cramped
+Elegant | +1 | + Courtly, Nocturnal | ! Crude*5, Shabby | x Healthy
+Glamorous | +2 | + Shallow, Modern | ! Drab*5 | x Heavenly
+Lavish | +2 | + Festive, Hedonistic | ! Subsistence | x Teeming, Populous
+Courtly | +1 | + Intriguing, Feudal | ! Rugged | x Solemn, Old-fashioned
+Monumental | 02 | + Imperial, Ancient | ! Intimate
+Proud | 01 | + Declining, Independent | ! Humiliated | x Self-sufficient
+Legendary | +3 | + Lost, Ancient | ! Ordinary | x Traditional, Romantic
+Ornate | +1 | + Sacred, Antique | ! Austere, Plain
+
+## squalor / Squalor / grandeur
+Squalid | -3 | + Overcrowded, Exploited | ! Pristine, Palatial
+Filthy | -2 | + Industrial, Plague-ridden | ! Clean*5
+Grimy | -1 | + Industrial, Working-class | ! Gleaming*5
+Shabby | -1 | + Cozy, Proud | ! Elegant
+Crude | -1 | + Rugged, Ingenious | ! Sophisticated | x Primitive, Forbidding, Ignorant, Colorful
+Drab | -1 | + Bureaucratic, Uniform | ! Colorful*5
+Humble | +1 | + Hospitable, Rural | ! Opulent | x Tame, Quiet
+Wretched | -3 | + Imprisoned, Forgotten | ! Glamorous
+Seedy | -1 | + Nocturnal, Criminal | ! Respectable*5
+Polluted | -3 | + Industrial, Overcrowded | ! Pristine*5
+Plague-ridden | -3 | + Devout | ! Healthy*5 | = Foul, Quarantined
+Foul | -2 | + Swampy, Cursed | ! Pure | x Stagnant, Rainy
+Shallow | -1 | + Wealthy, Festive | ! Spiritual | = Trendy, Materialistic | x Volatile, Tiny, Small
+Humiliated | -2 | + Occupied, Vengeful | ! Proud | = Oppressed, Wretched | x Humble
+
+## old / The Old / new
+Ancient | 02 | + Mysterious, Sacred | ! Modern*5
+Old (Aged) | 01 | + Cozy, Crumbling | ! New*5 | x Sophisticated, Revolutionary
+Primeval | 03 | + Forested, Untouched | ! Futuristic*5
+Prehistoric | 02 | + Volcanic, Savage | ! Contemporary
+Archaic | 01 | + Ceremonial, Arcane | ! Advanced | x Deserted, Gothic
+Antique | +1 | + Elegant, Cluttered | ! Newfangled | x Forgotten
+Medieval | 01 | + Walled, Plague-ridden | ! Modern
+Primitive | 01 | + Harmonious | ! High-tech*5, Sophisticated
+Timeless | +2 | + Sacred, Dreamlike | ! Trendy
+Long-lived (Enduring) | +1 | + Traditional | ! Short-lived*5 | x Rugged, Tolerant
+Stagnant | -2 | + Traditional, Isolated | ! Innovative*5, Dynamic | x Tame
+Nostalgic | 01 | + Declining, Cozy | ! Futuristic
+Haunted | -2 | + Abandoned, Moonlit, Grand | ! Innocent | = Eerie, Cursed
+Storied | +1 | + Proud, Ruined | ! Featureless | = Legendary, Famous
+
+## new / The New / old
+Modern | 01 | + Urban, Impersonal | ! Archaic
+New | +1 | + Hopeful, Unstable | ! Ancient
+Contemporary | 01 | + Ordinary, Urban | ! Ancient
+Futuristic | 02 | + Gleaming, Dystopian | ! Medieval | = High-tech, Advanced
+High-tech | 02 | + Surveilled, Impersonal | ! Crude
+Advanced | +2 | + Arrogant, Utopian | ! Primitive
+Industrial | 01 | + Working-class, Smoky | ! Pastoral*5 | x Thriving
+Automated | 02 | + Impersonal, Abundant | ! Handmade | = High-tech, Efficient
+Innovative | +1 | + Competitive, Prosperous | ! Archaic
+Experimental | 02 | + Secretive, Unstable | ! Conventional | = Innovative, Newfangled
+Progressive | +1 | + Multicultural, Divided | ! Stagnant
+Trendy | +1 | + Expensive | ! Old-fashioned*5
+Newfangled | 01 | + Unreliable, Ingenious | ! Old
+Short-lived | -1 | + Utopian, Glamorous | ! Timeless
+Arrogant | -1 | + Doomed, Imperial | ! Humble*5 | x Feudal, Defiant
+Dynamic | +1 | + Urban, Competitive | ! Sleepy
+Revolutionary | 03 | + Idealistic, Oppressed | ! Traditional | x Savage, Wild
+
+## wild / The Wild / settled
+Wild | 02 | + Beautiful, Dangerous | ! Tame*5, Civilized
+Untamed | 02 | + Vast, Free | ! Civilized*5
+Savage | -3 | + Primeval, Beautiful | ! Civilized
+Overgrown | 01 | + Ruined, Forgotten | ! Manicured*5 | x Monumental, Colossal, Cosmic, Boundless, Spacious, Vast
+Untouched | +2 | + Resource-rich, Remote | ! Developed*5
+Rugged | 01 | + Self-sufficient, Beautiful | ! Refined | x Stable
+Forested (Wooded) | +1 | + Misty, Enchanted | ! Treeless*5
+Mountainous | 02 | + Monastic, Isolated | ! Flat*5 | x Vast, Spacious
+Jungle-choked | 02 | + Humid, Lost | ! Barren | = Overgrown, Lush
+Feral | -2 | + Abandoned, Hungry | ! Tame | x Infernal, Mournful, Frantic
+Tribal | 01 | + Spiritual, Warring | ! Cosmopolitan | = Primitive, Close-knit
+Nomadic | 01 | + Windswept | ! Settled*5 | = Ungoverned, Free
+Uncharted | 02 | + Adventurous, Perilous | ! Familiar*5, Mapped
+Handmade | +1 | + Rural, Traditional, Humble | ! Industrial | = Natural, Old-fashioned
+
+## settled / Civilization / wild
+Civilized | +1 | + Complacent, Hierarchical | ! Savage*5
+Urban | 01 | + Multicultural, Lonely | ! Rural*5 | = Developed, Populous
+Rural | +1 | + Traditional, Insular | ! Industrial
+Pastoral | +2 | + Innocent, Green | ! Urban
+Cultured | +1 | + Wealthy, Decadent | ! Uncivilized
+Refined | +1 | + Aristocratic, Cold | ! Crude
+Sophisticated | +1 | + Jaded, Advanced | ! Primitive
+Aristocratic | 01 | + Declining, Exclusive | ! Working-class*5 | x Chivalrous, Gentle, Tyrannical, Oppressive, Totalitarian, Bureaucratic
+Settled | +1 | + Agrarian, Peaceful | ! Wild
+Developed | +1 | + Polluted, Wealthy | ! Uncharted
+Manicured | 01 | + Exclusive | ! Wild | = Tame, Suburban
+Tame | +1 | + Safe, Green | ! Untamed
+Scholarly | +1 | + Monastic, Secretive | ! Ignorant
+Uncivilized | -1 | + Free, Rugged | ! Cultured | x Unholy
+Mapped | 01 | + Regulated, Mercantile | ! Lost | = Familiar, Settled
+
+## crowded / Crowds & Bustle / empty
+Crowded | 01 | + Anonymous, Noisy | ! Empty*5 | x Lavish
+Bustling | +1 | + Colorful, Mercantile | ! Deserted*5
+Lively | +2 | + Festive, Colorful | ! Lifeless*5 | x Resilient, Warm
+Teeming | 02 | + Tropical, Urban | ! Barren | x Wealthy, Ingenious
+Overcrowded | -2 | + Impoverished, Vertical | ! Uninhabited*5 | = Teeming, Dense
+Populous | 01 | + Fertile | ! Sparse*5
+Festive | +2 | + Musical, Superstitious | ! Solemn*5
+Noisy | -1 | + Industrial, Festive | ! Silent*5
+Cluttered | 01 | + Cozy, Scholarly | ! Sparse | = Haphazard, Crowded
+Vibrant | +2 | + Multicultural, Artistic | ! Drab
+Colorful | +1 | + Tropical, Eccentric | ! Gray*5
+Musical | +1 | + Spiritual, Close-knit | ! Silent
+Artistic | +2 | + Decadent | ! Uniform | x Diplomatic, Ingenious, Clean, Pure, Quiet
+Working-class | 01 | + Close-knit, Proud | ! Glamorous | = Humble, Gritty
+
+## empty / Emptiness / crowded
+Empty | -1 | + Vast, Eerie | ! Bustling | x Hungry, Shallow, Naive, Ignorant
+Deserted | -2 | + Haunted, Sandy | ! Crowded | x Old-fashioned
+Desolate | -3 | + Beautiful, Windswept | ! Lively, Lush
+Lonely | -1 | + Moonlit, Coastal | ! Close-knit*5
+Isolated | -1 | + Self-sufficient, Paranoid | ! Connected*5 | x Placid
+Remote | 01 | + Mysterious, Traditional | ! Central*5
+Uninhabited | 02 | + Untouched, Uncharted | ! Teeming
+Sparse | 01 | + Austere, Windswept | ! Dense*5
+Silent | -1 | + Snowy, Reverent | ! Lively
+Secluded | +1 | + Sacred, Beautiful | ! Connected | x Underground
+Lifeless | -3 | + Frozen, Alien | ! Vibrant
+Forgotten | -1 | + Ancient, Cursed | ! Famous*5
+Solemn | 01 | + Sacred, Ceremonial | ! Lively
+Featureless | -1 | + Sandy, Vast | ! Colorful
+
+## light / Light / dark
+Bright | +1 | + Colorful, Hot | ! Dark*5 | x Untouched, Rational, Utopian, Ingenious, Lucky
+Sunny | +2 | + Coastal, Cheerful | ! Gloomy*5 | x Utopian
+Radiant | +3 | + Sacred, Magical | ! Shadowy | x Timeless
+Luminous | +2 | + Crystalline, Otherworldly | ! Murky | x Timeless, Sacred
+Gleaming | +2 | + High-tech | ! Dingy
+Sparkling | +2 | + Icy, Glamorous | ! Grimy
+Clear | +1 | + Mountainous, Cold | ! Misty, Smoky | x Serene, Open, Pure, Innocent, Free, Exposed, Undisputed
+Neon-lit | 02 | + Nocturnal, Rainy, Seedy | ! Unlit | = Luminous, Bright
+Golden | +3 | + Nostalgic | ! Gray | x Prosperous, Musical, Lucky, Sandy, Promising
+Sun-drenched | +2 | + Lazy, Arid | ! Sunless*5 | = Sunny, Golden
+Crystalline | +2 | + Alien, Frozen | ! Murky | x Gritty, Sandy, Rocky, Plain
+Clean | +1 | + Orderly, Modern | ! Grimy | x Diplomatic, Empty, Respectable, Snowy, Ingenious
+
+## dark / Darkness / light
+Dark | -2 | + Enchanted, Underground | ! Radiant | x Drab
+Gloomy | -1 | + Rainy | ! Bright, Cheerful
+Shadowy | -1 | + Intriguing, Criminal | ! Bright | x Supernatural, Dreamlike
+Murky | -1 | + Swampy, Morally gray | ! Clear*5
+Dim | -1 | + Cozy, Underground | ! Gleaming | x Hopeless
+Dingy | -1 | + Cheap, Cramped | ! Sparkling | x Neutral, Dusty
+Sunless | -3 | + Frozen | ! Sunny
+Unlit | -1 | + Primitive, Perilous | ! Luminous
+Nocturnal | 01 | + Lively, Predatory | ! Sunny | = Dark, Moonlit
+Moonlit | +1 | + Enchanted, Romantic | ! Sun-drenched
+Misty (Foggy) | 01 | + Coastal, Haunted | ! Sun-drenched
+Gothic | 02 | + Ornate | ! Cheerful | = Haunted, Gloomy | x Untamed, Uncivilized, Strange, Primitive, Wild
+Smoky | -1 | + Musical, Volcanic | ! Fresh
+Gray | -1 | + Industrial, Rainy | ! Vibrant | x Neutral, Old
+
+## hot / Heat / cold
+Hot | 01 | + Humid, Lazy | ! Cold*5 | x Violent, New, Lucky, Irradiated
+Scorching | -3 | + Sandy, Nocturnal | ! Freezing*5
+Sweltering | -2 | + Overcrowded, Humid | ! Chilly*5
+Fiery | -2 | + Infernal, Industrial | ! Icy*5 | x Lively, Rusty
+Volcanic | -3 | + Fertile, Primeval | ! Glacial*5
+Tropical | +2 | + Lush, Stormy | ! Arctic*5
+Balmy (Mild) | +2 | + Coastal, Lazy | ! Wintry*5, Stormy | x Humble, Tame, Forgiving, Compassionate, Tolerant, Booming
+Warm | +1 | + Golden, Hospitable | ! Cold
+Burning | -3 | + War-torn, Apocalyptic | ! Frozen | x Colorful, Gleaming, Lively, Living
+Infernal | -3 | + Underground, Alien | ! Heavenly*5 | x Ruthless, Uncivilized
+Lazy | +1 | + Riverside, Decadent | ! Frantic, Competitive | = Sleepy, Restful
+Autumnal | +1 | + Cozy, Melancholy | ! Tropical | = Golden, Chilly | x Wintry
+
+## cold / Cold / hot
+Cold | -1 | + Austere, Clear | ! Sweltering | x Dusty, Inaccessible, Impersonal, Dead, Stale
+Freezing | -3 | + Windswept, Deadly | ! Hot
+Frozen | -3 | + Timeless, Desolate | ! Balmy, Fiery | x Long-lived
+Icy | -2 | + Treacherous, Beautiful | ! Hot | x Remote, Inaccessible, Impersonal, Exclusive
+Snowy | +1 | + Cozy, Mountainous | ! Scorching | = Wintry, Icy
+Wintry | -1 | + Close-knit, Dark | ! Sunny
+Glacial | -2 | + Majestic, Ancient | ! Scorching
+Chilly | -1 | + Misty, Aristocratic | ! Warm | x Tense, Remote, Inaccessible, Impersonal, Guarded, Exclusive
+Arctic | -2 | + Vast, Uninhabited | ! Sweltering
+Windswept | 01 | + Coastal, Lonely | ! Sheltered
+Stormy | -2 | + Coastal, Romantic | ! Serene, Placid
+Bleak | -2 | + Coastal, Industrial | ! Golden, Cheerful
+
+## wet / Water & Green / dry
+Wet | 01 | + Green, Gloomy | ! Dry*5
+Rainy | 01 | + Melancholy, Urban | ! Arid | x Turbulent
+Humid | -1 | + Overgrown, Tropical | ! Arid | x Oppressive
+Swampy (Marshy) | -2 | + Foul, Mysterious | ! Arid, Dusty
+Flooded (Drowned) | -3 | + Ruined, Vertical | ! Parched*5
+Lush | +3 | + Tropical, Perilous | ! Arid*5 | x Riotous, Opulent, Palatial, Ornate
+Green | +1 | + Rainy, Agrarian | ! Sandy | x Naive, Intact, Ignorant, Innocent
+Coastal (Seaside) | +1 | + Mercantile, Sunny | ! Landlocked*5
+Maritime | +1 | + Adventurous, Cosmopolitan | ! Landlocked
+Riverside | +1 | + Populous, Mercantile | ! Waterless
+Placid | +1 | + Moonlit, Secluded | ! Parched
+Underwater | 03 | + Luminous, Alien | ! Airborne
+Leafy | +1 | + Secluded, Old | ! Treeless
+
+## dry / Drought & Dust / wet
+Dry | -1 | + Dusty, Hot | ! Lush | x Plain, Monotonous
+Arid | -2 | + Sparse, Nomadic | ! Swampy | x Solemn, Dreary, Dismal, Mundane, Dead
+Parched | -3 | + Desperate, Contested | ! Lush, Rainy
+Dusty | -1 | + Old, Forgotten | ! Fresh | x Monotonous
+Sandy | 01 | + Hot, Coastal | ! Forested
+Waterless | -3 | + Deadly, Uninhabited | ! Flooded
+Treeless | -1 | + Windswept, Vast | ! Lush | = Barren, Sparse
+Landlocked | 01 | + Insular, Agrarian | ! Maritime | = Enclosed, Isolated
+Flat | 01 | + Agrarian, Vast | ! Vertical | x Systematic, Neutral, Tense, Shallow, Sprawling, Natural
+Rocky | 01 | + Mountainous, Coastal | ! Fertile | x Unstable, Treacherous, Ramshackle, Insecure, Dense
+Airborne (Floating) | 03 | + Aristocratic, High-tech | ! Underground | = Towering, Panoramic | x Free, Clear
+Withered | -2 | + Cursed, Autumnal | ! Green
+
+## safe / Safety / danger
+Safe | +2 | + Walled, Tame | ! Dangerous*5 | x Untouched
+Secure | +1 | + Surveilled, Prosperous | ! Insecure*5 | x Settled, Untouched
+Sheltered | +1 | + Naive, Secluded | ! Exposed*5
+Protected | +1 | + Sacred, Dependent | ! Defenseless*5 | x Untouched
+Fortified | 02 | + Paranoid, Mountainous | ! Defenseless
+Guarded | 01 | + Secretive, Wealthy | ! Exposed | x Remote, Inaccessible, Impersonal
+Walled | 02 | + Claustrophobic, Medieval | ! Exposed
+Healthy | +2 | + Clean, Green | ! Toxic | x Respectable
+Cozy | +2 | + Cramped, Humble | ! Forbidding | x Plain, Peaceful
+Reliable | +1 | + Orderly, Ordinary | ! Unreliable*5
+Naive | 01 | + Idealistic, Pastoral | ! Suspicious | x Primitive, Plain
+Complacent | -1 | + Doomed, Peaceful | ! Vigilant | = Stagnant, Jaded | x Self-sufficient, Proud
+Vigilant | 01 | + Besieged, Fortified | ! Sleepy
+
+## danger / Danger / safe
+Dangerous | -3 | + Adventurous, Seductive | ! Tame | x Desperate, Ugly
+Perilous | -3 | + Mountainous, Adventurous | ! Safe
+Treacherous | -3 | + Courtly, Swampy | ! Reliable
+Deadly | -3 | + Beautiful, Alien | ! Healthy | x Eerie, Fearful
+Toxic | -3 | + Polluted, Luminous | ! Pure
+Predatory | -2 | + Jungle-choked, Capitalist | ! Protected | = Ruthless, Savage
+Unstable | -2 | + Magical, Experimental | ! Stable*5
+Insecure | -1 | + Contested, New | ! Guarded
+Exposed | -1 | + Flat, Windswept | ! Walled | = Defenseless, Insecure | x Open, Free
+Defenseless | -2 | + Wealthy, Innocent | ! Fortified | = Fragile, Exposed | x Deserted, Desolate, Forsaken
+Unreliable | -1 | + Cheap, Ramshackle | ! Secure
+Adventurous | +2 | + Maritime, Uncharted | ! Ordinary, Complacent | x Wild
+Contested | -2 | + Resource-rich, Strategic | ! Undisputed | = Embattled, Divided
+Strategic | 02 | + Fortified, Coastal | ! Forgotten
+
+## sacred / The Sacred / profane
+Sacred | +3 | + Guarded, Hidden | ! Profane*5
+Holy | +3 | + Contested, Ancient | ! Cursed, Unholy*5 | x Luminous, Majestic
+Hallowed | +2 | + Haunted, Storied | ! Desecrated*5 | x Majestic, Legendary, Radiant, Luminous, Heroic
+Devout | 02 | + Humble, Festive | ! Godless*5 | x Solemn, Hot, Fiery, Warm
+Spiritual | +2 | + Mountainous, Musical | ! Materialistic*5
+Monastic | +1 | + Remote, Silent | ! Hedonistic*5 | = Austere, Secluded
+Heavenly | +3 | + Airborne, Radiant | ! Wretched
+Pure | +2 | + Frozen, Fanatical | ! Corrupt*5 | x Refined, Snowy
+Reverent | +1 | + Ancient, Traditional | ! Irreverent*5
+Mystical | +2 | + Forested, Secluded | ! Mundane
+Innocent | +2 | + Naive, Sunny | ! Corrupt | x Snowy, Pristine, Ignorant
+Compassionate | +2 | + Poor, Devout | ! Cruel*5
+Respectable | +1 | + Secretive, Ordinary | ! Disreputable*5
+Sacrificial | -2 | + Holy, Primeval | ! Hedonistic | = Bloody, Sacred
+Fanatical | -3 | + Devout, Militaristic | ! Tolerant*5 | x Scorching, Insular, Frantic, Narrow
+
+## profane / Corruption / sacred
+Corrupt | -3 | + Wealthy, Urban | ! Innocent | x Stale, Suspicious, Savage
+Profane | -1 | + Lively, Criminal | ! Holy
+Unholy | -3 | + Underground, Ancient | ! Hallowed
+Cursed | -3 | + Beautiful, Courtly | ! Blessed*5 | x Lost
+Desecrated | -2 | + Occupied, Ancient | ! Sacred | = Unholy, Ruined
+Godless | -1 | + Modern, Free | ! Spiritual | x Lost
+Decadent | -2 | + Declining, Artistic | ! Austere*5, Monastic | x Polluted, Dwindling, Crumbling
+Hedonistic | 02 | + Nocturnal, Seductive | ! Austere | x Idealistic, Realistic
+Materialistic | -1 | + Modern, Mercantile | ! Monastic | x Realistic, Mundane
+Irreverent | 01 | + Bohemian, Lively | ! Solemn
+Disreputable | -1 | + Nocturnal, Colorful | ! Aristocratic
+Cruel | -3 | + Feudal, Beautiful | ! Gentle | x Uncivilized
+Seductive | 02 | + Glamorous, Treacherous | ! Repellent
+Shady | -1 | + Bustling, Cheap | ! Respectable
+Morally gray | 01 | + Intriguing, War-torn | ! Pure | = Shady, Cynical
+Capitalist | 01 | + High-tech | ! Communal*5 | = Materialistic, Competitive
+Jaded | -1 | + Decadent, Cosmopolitan | ! Idealistic | x Seedy, Lifeless
+
+## strange / The Strange / ordinary
+Strange | 01 | + Remote, Dreamlike | ! Ordinary*5 | x Untouched
+Mysterious | 02 | + Forgotten, Misty | ! Familiar | x Underground
+Eerie | -2 | + Silent, Misty | ! Homely
+Magical | +3 | + Hidden, Perilous | ! Mundane*5
+Supernatural | 03 | + Gothic, Rural | ! Natural*5, Mundane
+Otherworldly | 03 | + Beautiful, Silent | ! Ordinary | x Romantic
+Enchanted | +3 | + Forested, Treacherous | ! Mundane
+Alien | 03 | + Luminous, Uncharted | ! Familiar | x Competitive, Insular, Isolated, Independent
+Dreamlike | +2 | + Moonlit, Unstable | ! Realistic
+Surreal | 02 | + Colorful, Unstable | ! Realistic*5
+Arcane | 02 | + Scholarly, Secretive | ! Accessible | x Closed
+Hidden (Secret) | 01 | + Magical | ! Famous
+Eccentric | +1 | + Cozy, Aristocratic | ! Conventional*5 | x Volatile, Unreliable, Unstable
+Intriguing | +1 | + Cosmopolitan, Ancient | ! Monotonous
+Lost | 02 | + Legendary, Underwater | ! Central
+Blessed | +3 | + Fertile, Holy | ! Doomed | x Sparkling, Joyful, Cheerful, Radiant
+Superstitious | -1 | + Rural, Maritime | ! Rational*5 | = Fearful, Devout
+
+## ordinary / The Ordinary / strange
+Ordinary | 01 | + Quiet, Secretive | ! Magical
+Mundane | 01 | + Bureaucratic, Urban | ! Mystical | x Profane, Unholy
+Familiar | +1 | + Cozy, Nostalgic | ! Strange | x Partisan
+Plain | 01 | + Agrarian, Sturdy | ! Glamorous | x Pure
+Conventional | 01 | + Suburban | ! Surreal | x Hallowed, Solemn
+Realistic | 01 | + Contemporary, Gritty | ! Enchanted
+Natural | +1 | + Green, Harmonious | ! Artificial*5 | x Refined
+Monotonous | -1 | + Flat, Industrial | ! Colorful | x Stable
+Homely | +1 | + Warm, Shabby | ! Alien | x Pure, Ugly
+Suburban | 01 | + Safe | ! Wild
+Uniform | -1 | + Regulated, Suburban | ! Eccentric
+Old-fashioned | 01 | + Cozy, Rural | ! Modern
+Rational | +1 | + Advanced, Scholarly | ! Dreamlike | x Spiritual
+Artificial | -1 | + High-tech, Gleaming | ! Wild | = Automated, Manicured
+Gritty | -1 | + Urban | ! Idyllic
+Cheap | -1 | + Crowded, Neon-lit | ! Expensive*5 | x Wretched, Small, Disreputable
+Famous | +1 | + Crowded, Expensive | ! Hidden | x Healthy, Grand, Majestic, Heroic, Magnificent, Elegant
+
+## freedom / Freedom / oppression
+Free | +3 | + Dangerous, Hopeful | ! Oppressed*5, Enslaved | x Uninhabited, Innocent, Hospitable, Accessible
+Independent | +2 | + Mountainous, Patriotic | ! Occupied, Colonized*5 | x Wealthy, Prosperous, Opulent, Warm
+Democratic | +2 | + Bureaucratic, Modern | ! Authoritarian*5
+Egalitarian | +2 | + Communal, Revolutionary | ! Aristocratic
+Tolerant | +2 | + Urban | ! Intolerant*5
+Bohemian | +1 | + Poor, Nocturnal | ! Conformist*5 | = Artistic, Eccentric | x Familiar, Homely, Natural, Plain
+Idealistic | +2 | + New, Doomed | ! Cynical*5 | x Materialistic, Realistic
+Communal | +1 | + Agrarian, Musical | ! Impersonal | x Cosmopolitan
+Defiant | +1 | + Oppressed, Mountainous | ! Submissive*5
+Patriotic | 02 | + Embattled, Ceremonial | ! Treasonous | = Proud, United
+Competitive | 01 | + Glamorous | ! Cooperative*5
+Cooperative | +1 | + Agrarian, Resilient | ! Divided
+Athletic | +1 | + Sunny, Ceremonial | ! Lazy | = Competitive, Healthy
+Undisputed | 02 | + Imperial, Complacent | ! Divided | = Stable, Central
+
+## oppression / Oppression / freedom
+Oppressive | -3 | + Sweltering, Orderly | ! Free
+Oppressed | -3 | + Musical, Devout | ! Independent
+Authoritarian | -3 | + Monumental, Stable | ! Free, Egalitarian | x Rugged, Insular, Closed
+Tyrannical | -3 | + Imperial, Fearful | ! Democratic
+Totalitarian | -3 | + Uniform, High-tech | ! Democratic, Bohemian
+Enslaved | -3 | + Wealthy, Monumental | ! Egalitarian | = Oppressed, Exploited
+Occupied | -3 | + Tense, Proud | ! Undisputed | = Oppressed, Colonized | x Settled, Populous
+Colonized | -2 | + Resource-rich, Divided | ! Undisputed
+Exploited | -2 | + Fertile, Industrial | ! Protected | = Colonized, Oppressed
+Surveilled | -2 | + Urban, Safe | ! Anonymous*5 | = Guarded, Totalitarian
+Conformist | -1 | + Orderly, Safe | ! Eccentric | = Conventional, Uniform
+Imprisoned | -3 | + Walled, Remote | ! Free
+Quarantined | -2 | + Suspicious, Silent | ! Accessible
+Submissive | -1 | + Peaceful, Occupied | ! Revolutionary
+Treasonous | -2 | + Intriguing, Courtly | ! United | = Treacherous, Corrupt
+Cynical | -1 | + Corrupt, Urban | ! Hopeful | x Gloomy, Dismal, Dry
+Dystopian | -3 | + Neon-lit, Automated | ! Utopian*5 | = Totalitarian, Bleak
+
+## welcoming / Welcome & Openness / closed
+Welcoming | +2 | + Rural, Lively | ! Forbidding*5, Unwelcoming
+Hospitable | +2 | + Nomadic, Proud | ! Inhospitable*5 | x Lavish
+Friendly | +1 | + Ordinary, Maritime | ! Hostile*5
+Close-knit | +1 | + Secretive, Rural | ! Impersonal*5 | = Communal, Friendly
+Cosmopolitan | +2 | + Cultured, Mercantile | ! Insular*5 | x Elegant, Old
+Multicultural | +1 | + Maritime, Colorful | ! Xenophobic*5 | = Cosmopolitan, Tolerant
+Open | +1 | + Vast, Defenseless | ! Closed*5 | x Uninhabited, Sprawling
+Connected | +1 | + Urban, High-tech | ! Remote | x Stable, Featureless, Crystalline, Monotonous, Uniform, Endless, Luminous
+Central | 01 | + Populous, Strategic | ! Isolated | x Tense, Primeval, Flat, Narrow, Primitive, Ordinary
+Accessible | +1 | + Riverside, Ordinary | ! Inaccessible*5
+Romantic | +2 | + Riverside, Old | ! Impersonal
+Beautiful | +3 | + Coastal, Perilous | ! Ugly*5
+United | +2 | + Embattled, Multicultural | ! Warring
+Anonymous | 01 | + Urban, Free | ! Close-knit | = Impersonal, Hidden | x Secluded, Isolated, Intimate
+
+## closed / Hostility & Closed Doors / welcoming
+Hostile | -3 | + Alien, Embattled | ! Welcoming
+Unwelcoming | -2 | + Aristocratic, Cold | ! Friendly | = Hostile, Forbidding
+Forbidding | -2 | + Mountainous, Gothic | ! Accessible | x Icy, Guarded
+Inhospitable | -3 | + Frozen, Beautiful | ! Open | x Tense, Wild
+Insular | -1 | + Superstitious, Peaceful | ! Connected | x Quarantined
+Xenophobic | -3 | + Patriotic, Fearful | ! Cosmopolitan | = Intolerant, Insular
+Intolerant | -2 | + Devout, Conformist | ! Multicultural | x Narrow
+Closed | -1 | + Industrial, Secretive | ! Accessible | x Fanatical, Cramped
+Inaccessible | -1 | + Legendary, Mountainous | ! Connected
+Secretive | -1 | + Ceremonial, High-tech | ! Open
+Suspicious | -1 | + Rural, Surveilled | ! Friendly
+Paranoid | -3 | + Totalitarian, Irradiated | ! Open | = Suspicious, Fearful
+Exclusive | 01 | + Glamorous, Manicured | ! Communal, Accessible
+Impersonal | -1 | + Automated, Vast | ! Welcoming | x Remote
+Ugly | -1 | + Industrial, Friendly | ! Elegant | x Wretched, Perilous
+Repellent | -2 | + Foul, Toxic | ! Beautiful
+
+## hope / Hope / despair
+Hopeful | +2 | + Poor, Reborn | ! Hopeless*5 | x Sparkling, Radiant
+Promising | +1 | + New, Uncharted | ! Doomed
+Cheerful | +1 | + Colorful, Festive | ! Dismal*5 | x Harmonious, Cozy
+Utopian | +3 | + Secretive, Futuristic | ! Apocalyptic
+Heroic | +3 | + Doomed, Legendary | ! Cynical | x Traditional, Idyllic, Pastoral, Sacred, Towering, Magnificent
+Resilient | +2 | + Poor, Stormy | ! Fragile*5 | = Sturdy, Long-lived
+Reborn | +2 | + Haunted, Green | ! Dying*5 | = Restored, New
+Inspiring | +2 | + Mountainous, Artistic | ! Dreary*5
+Ingenious | +1 | + Scarce, Ramshackle | ! Backward
+Joyful | +2 | + Musical, Close-knit | ! Mournful*5 | x Sparkling, Radiant
+Lucky | +1 | + Superstitious, Coastal | ! Cursed
+
+## despair / Despair / hope
+Hopeless | -3 | + Imprisoned, Starving | ! Promising | x Lost
+Doomed | -3 | + Beautiful, Proud | ! Lucky | x Lost
+Grim | -2 | + Wintry, Militaristic | ! Joyful | x Rugged
+Dismal | -2 | + Rainy, Impoverished | ! Inspiring | x Solemn, Smoky, Gray, Dusty
+Dreary | -1 | + Suburban, Rainy | ! Vibrant | x Solemn, Smoky, Gray, Dry, Dusty
+Melancholy | -1 | + Beautiful, Old | ! Joyful
+Mournful | -2 | + War-torn, Musical | ! Cheerful
+Apocalyptic | -3 | + Burning, Fanatical | ! Reborn
+Vengeful | -3 | + Warring, Haunted | ! Compassionate, Forgiving | = Ruthless, Bloody
+Fearful | -2 | + Dark | ! Heroic
+Fragile | -1 | + Beautiful, Peaceful | ! Sturdy
+Forsaken | -3 | + Ruined, Holy | ! Blessed | x Uninhabited, Free
+Backward | -1 | + Rural, Isolated | ! Progressive | x Lazy, Inaccessible, Impersonal, Chilly, Forbidding, Icy, Guarded
+Ignorant | -2 | + Superstitious, Insular | ! Rational
+Forgiving | +2 | + Reborn, Devout | ! Ruthless
+
+## thriving / Thriving / ruin
+Thriving | +2 | + Dynamic, Mercantile | ! Declining*5
+Flourishing | +2 | + Artistic, Peaceful | ! Dying
+Pristine | +3 | + Frozen, Exclusive | ! Ruined
+Fresh | +1 | + Mountainous, Coastal | ! Stale*5 | x Warm, Wet, Green, Ignorant, Hot
+Sturdy | +1 | + Rugged, Humble | ! Ramshackle*5
+Growing | +1 | + Hopeful, Chaotic | ! Dwindling*5 | x Naive, Innocent
+Restored | +1 | + Antique, Proud | ! Dilapidated*5 | = Reborn, Intact
+Booming | +2 | + Lawless, Industrial | ! Dwindling | x Clear
+Intact | +1 | + Forgotten, Ancient | ! Shattered*5 | x Stable, Long-lived, Safe, Secure, Protected, Naive
+Expensive | 01 | + Glamorous, Central | ! Humble | = Exclusive, Lavish
+Living | +2 | + Magical, Forested | ! Dead*5 | x Subsistence, Long-lived, Realistic
+
+## ruin / Ruin & Decay / thriving
+Ruined | -3 | + Majestic, Ancient | ! Intact | x Settled
+Crumbling | -2 | + Gothic, Imperial | ! Sturdy
+Abandoned | -2 | + Toxic, Industrial | ! Thriving | x Ungoverned, Polluted, Archaic, Defenseless, Devout, Decadent, Old-fashioned, Frantic, Violent, Unruly, Wild
+Dilapidated | -2 | + Haunted, Cheap | ! Pristine
+Ramshackle | -1 | + Colorful, Friendly | ! Monumental
+Decaying (Decayed) | -2 | + Opulent, Swampy | ! Flourishing | = Crumbling, Dying
+Declining | -2 | + Aristocratic, Imperial | ! Booming, Growing
+Dying | -3 | + Sacred, Melancholy | ! Thriving | x Fragile, Volatile, Unstable
+Dwindling | -2 | + Rural, Magical | ! Thriving | x Isolated, Secluded, Placid, Sheltered, Tranquil, Restful
+Rusty | -1 | + Industrial, Coastal | ! Gleaming | x Withered, Old, Ignorant
+Shattered | -3 | + Magical, Divided | ! United | = Ruined, War-torn
+Dead | -3 | + Silent, Ancient | ! Lively | x Sleepy, Settled, Flat, Deadly, Jaded, Lost, Stagnant
+Stale | -1 | + Underground, Bureaucratic | ! Dynamic
+Irradiated (Nuclear-scarred) | -3 | + Deserted, Feral | ! Healthy | = Toxic, Polluted | x Moonlit, Luminous
+Weathered | 01 | + Coastal | ! New | = Resilient, Old, Rugged
+
+## vast / Vastness / confined
+Vast | 02 | + Lonely, Majestic | ! Cramped*5
+Boundless | +3 | + Free, Hopeful | ! Confined*5 | x Sacred, Holy, Hallowed
+Endless | 02 | + Monotonous, Sandy | ! Small | x Featureless, Uniform, Stable
+Towering | 02 | + Gothic, Gleaming | ! Underground
+Sprawling | 01 | + Urban, Chaotic | ! Compact*5 | = Vast, Overcrowded
+Spacious | +1 | + Bright, Expensive | ! Cramped
+Colossal | 03 | + Ancient, Alien | ! Tiny*5
+Cosmic | 03 | + Silent, Otherworldly | ! Intimate | x Mountainous
+Vertical | 02 | + Hierarchical, Urban | ! Sprawling | = Towering, Mountainous
+Panoramic | +2 | + Mountainous, Romantic | ! Enclosed | = Spacious, Vast
+
+## confined / Confinement / vast
+Cramped | -1 | + Underground, Homely | ! Spacious | x Fanatical, Insular
+Confined | -2 | + Tense, Underwater | ! Vast
+Claustrophobic | -2 | + Underground, Submerged | ! Boundless
+Narrow | -1 | + Medieval, Shadowy | ! Spacious | x Tense, Subsistence
+Enclosed | 01 | + Safe, Artificial | ! Endless
+Underground | 02 | + Secretive, Criminal | ! Towering | = Hidden, Sunless
+Labyrinthine | 02 | + Ancient, Underground | ! Flat, Open | = Narrow, Mysterious | x Sophisticated
+Intimate | +1 | + Dim, Romantic | ! Vast | x Partisan, United, Peaceful, Connected
+Compact | 01 | + Efficient, Walled | ! Vast | x Populous, Teeming
+Small | +1 | + Close-knit, Rural | ! Vast, Colossal | x Subsistence, Humble, Shabby
+Tiny | +1 | + Enchanted, Fragile | ! Vast
+Dense | 01 | + Urban, Forested | ! Spacious | x Rugged, Dim, Sturdy
+Submerged | -2 | + Lost, Ancient | ! Towering | x Mystical, Hidden
+Efficient | +1 | ! Haphazard | = Orderly, Systematic

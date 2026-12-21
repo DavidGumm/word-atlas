@@ -1,0 +1,50 @@
+# Resource traits: what someone can draw on in any world, never the specific object. Edit this, then run: node build.mjs
+#
+# Name | what it means | + personality that makes good use of it | ! personality that struggles with it
+# An optional ~ list names entries the random generator should not put with this one. You can still pick both by hand.
+# Personality names come from ../personality-map/traits.txt. Close synonyms and opposites are worked out from the map.
+
+## Money and things
+Old money | It was there before they were | + Refined, Discreet, Responsible | ! Egalitarian, Wasteful, Guilt-ridden | ~ New money
+New money | They remember not having it | + Ambitious, Generous, Shrewd | ! Austere, Naïve, Insecure
+A steady income | Enough, and on time | + Responsible, Dependable, Content | ! Reckless, Restless, Irresponsible
+Barely getting by | Every expense is a decision | + Frugal, Resourceful, Resilient | ! Wasteful, Pampered, Proud | ~ Old money, New money, A steady income, Hidden savings, Fame, A powerful patron
+In debt | Someone else owns their future | + Shrewd, Resilient, Charming | ! Proud, Anxious, Honorable | ~ Old money, Hidden savings
+Hidden savings | Nobody knows about it | + Secretive, Cautious, Frugal | ! Impulsive, Transparent, Gossipy
+A home of their own | A door they can close | + Settled, Domestic, Hospitable | ! Nomadic, Restless
+A place to hide | Somewhere nobody would look | + Cautious, Paranoid, Elusive | ! Gregarious, Trusting
+A way to get around | Distance is not a problem | + Independent, Adventurous, Restless | ! Sedentary, Settled
+A place to work | Everything is where they need it | + Industrious, Focused, Creative | ! Idle, Easily distracted
+Tools of their trade | Good ones, well kept | + Skilled, Professional, Meticulous | ! Careless, Incompetent
+Something inherited | It came with a history | + Sentimental, Loyal, Proud | ! Unsentimental, Rebellious, Wasteful
+Something stolen | Someone wants it back | + Daring, Unscrupulous, Secretive | ! Honest, Guilt-ridden, Anxious
+
+## People
+A loyal friend | One person who always answers | + Loyal, Trustworthy, Affectionate | ! Distrustful, Treacherous, Neglectful
+Family behind them | Wanted or not, they show up | + Devoted, Traditional, Affectionate | ! Autonomous, Rebellious, Aloof
+A mentor | Someone who has been there before | + Humble, Curious, Respectful | ! Arrogant, Stubborn, Dismissive
+A contact on the inside | They hear things first | + Charming, Discreet, Shrewd | ! Indiscreet, Tactless, Naïve
+Owed a favor | It can only be used once | + Patient, Strategic, Calculating | ! Forgetful, Impatient, Selfless
+People who obey them | They say it and it happens | + Commanding, Responsible, Strategic | ! Meek, Irresponsible, Indecisive
+A community | A whole crowd who know their name | + Sociable, Cooperative, Generous | ! Reclusive, Antisocial, Misanthropic
+A powerful patron | Protection, with strings attached | + Diplomatic, Loyal, Ambitious | ! Defiant, Independent, Proud
+No one | Whatever happens, they face it alone | + Self-reliant, Solitary, Resilient | ! Dependent, Needy, Clingy | ~ A loyal friend, Family behind them, A mentor, A community, A powerful patron, People who obey them
+
+## Standing
+A good name | People take them at their word | + Honorable, Respectable, Trustworthy | ! Scandalous, Reckless, Disreputable | ~ A feared name
+A feared name | People would rather not cross them | + Intimidating, Ruthless, Commanding | ! Gentle, Approachable, Likable
+Official authority | The rules are on their side | + Responsible, Fair-minded, Authoritative | ! Corrupt, Rebellious, Power-hungry
+Fame | Strangers think they know them | + Charismatic, Confident, Flamboyant | ! Shy, Reclusive, Modest | ~ A clean slate, Easily overlooked
+A clean slate | Nobody here knows who they were | + Adaptable, Reformed, Secretive | ! Nostalgic, Boastful
+Easily overlooked | They can be in the room unnoticed | + Observant, Subtle, Patient | ! Vain, Theatrical, Boastful | ~ A feared name
+
+## In their head and hands
+Formal education | Years of being taught properly | + Studious, Articulate, Knowledgeable | ! Incurious, Lazy
+Learned the hard way | Life was the teacher | + Gritty, Experienced, Practical | ! Sheltered, Naïve, Pampered
+A rare skill | Very few people can do this | + Disciplined, Talented, Focused | ! Lazy, Undisciplined
+A head for people | They know what others want | + Perceptive, Empathetic, Socially astute | ! Oblivious, Self-absorbed
+A strong body | It does what they ask of it | + Athletic, Hardy, Disciplined | ! Lazy, Fragile
+Dangerous knowledge | They know something they should not | + Discreet, Cautious, Courageous | ! Gossipy, Reckless, Gullible
+Someone's secret | It would ruin a person | + Discreet, Loyal, Calculating | ! Gossipy, Indiscreet, Guilt-ridden
+Time | Nothing they have to do today | + Leisurely, Creative, Reflective | ! Restless, Impatient, Driven
+Nothing left to lose | No one can threaten them now | + Fearless, Determined, Unflinching | ! Cautious, Settled, Anxious | ~ Family behind them, A home of their own, A loyal friend, A community, Old money

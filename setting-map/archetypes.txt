@@ -1,0 +1,113 @@
+# The 12 setting archetypes. Edit this, then run: node build.mjs
+# Traits are ranked: the first listed is the most defining.
+# core = what makes the place what it is, shadow = what goes wrong there, or what it hides.
+# ally links are two-way, so each one only needs writing once. Opposites must name each other.
+# The order below is the order around the wheel: each archetype sits opposite the one six places later.
+
+## The Haven (Refuge; Sanctuary)
+about: Belonging
+promises: Somewhere safe to rest and be looked after
+threatens: The day the walls fail, or you have to leave
+core: Safe, Sheltered, Welcoming, Cozy, Hospitable, Peaceful, Warm, Protected
+shadow: Complacent, Naive, Defenseless, Fragile, Dependent
+ally: The Hometown, The Sanctum, The Golden Age
+opposite: The Battleground
+
+## The Golden Age (Utopia; Paradise)
+about: Perfection
+promises: A world where everything finally works
+threatens: The price nobody talks about, and the fall
+core: Utopian, Prosperous, Flourishing, Golden, Harmonious, Magnificent, Abundant, Artistic
+shadow: Decadent, Arrogant, Shallow, Short-lived, Hedonistic
+ally: The Empire, The Metropolis
+opposite: The Wasteland
+
+## The Empire (Regime; Kingdom)
+about: Power
+promises: Order, glory and a place in something bigger
+threatens: Being crushed by it, or becoming it
+core: Imperial, Grand, Hierarchical, Orderly, Militaristic, Monumental, Ceremonial, Undisputed
+shadow: Tyrannical, Oppressive, Expansionist, Bureaucratic, Totalitarian
+ally: The Battleground, The Metropolis
+opposite: The Frontier
+
+## The Metropolis (Big City; Hub)
+about: Ambition
+promises: Anything you want, at any hour
+threatens: Being swallowed, priced out or forgotten in the crowd
+core: Urban, Bustling, Cosmopolitan, Modern, Dynamic, Populous, Sprawling, Multicultural
+shadow: Impersonal, Overcrowded, Polluted, Materialistic, Noisy
+ally: The Underworld
+opposite: The Wilderness
+
+## The Sanctum (Temple; Hidden Order)
+about: Meaning
+promises: Truth, healing or a word from something greater
+threatens: What you must give up to be let in
+core: Sacred, Holy, Monastic, Spiritual, Hallowed, Reverent, Secluded, Solemn
+shadow: Fanatical, Secretive, Sacrificial, Austere, Intolerant
+ally: The Otherworld, The Wilderness
+opposite: The Underworld
+
+## The Hometown (Village; Suburb)
+about: Roots
+promises: A place where everybody knows your name
+threatens: A place where everybody knows your name
+core: Ordinary, Familiar, Rural, Close-knit, Homely, Settled, Friendly, Traditional
+shadow: Insular, Conformist, Monotonous, Stagnant, Backward
+ally: The Wilderness
+opposite: The Otherworld
+
+## The Battleground (Warzone; Siege)
+about: Survival
+promises: A cause worth fighting for
+threatens: Losing everyone, including who you were
+core: War-torn, Embattled, Violent, Warring, Besieged, Contested, Strategic, Heroic
+shadow: Bloody, Vengeful, Divided, Ruthless, Burning
+ally: The Wasteland
+opposite: The Haven
+
+## The Wasteland (Aftermath; Ruins)
+about: Loss
+promises: The chance to build something new from what is left
+threatens: There may be nothing left
+core: Ruined, Desolate, Barren, Apocalyptic, Abandoned, Parched, Lifeless, Scarce
+shadow: Hopeless, Starving, Toxic, Desperate, Forsaken
+ally: The Frontier
+opposite: The Golden Age
+
+## The Frontier (Borderland; Edge)
+about: Freedom
+promises: A fresh start where no one asks about your past
+threatens: No one is coming to help
+core: Untamed, Adventurous, Rugged, Independent, Ungoverned, Uncharted, Self-sufficient, Free
+shadow: Lawless, Exploited, Insecure, Uncivilized, Piratical
+ally: The Wilderness, The Underworld
+opposite: The Empire
+
+## The Wilderness (Deep Nature; Unspoiled Land)
+about: Humility
+promises: Beauty that owes nothing to people
+threatens: It will not notice if you die
+core: Wild, Untouched, Pristine, Forested, Natural, Mountainous, Uninhabited, Primeval
+shadow: Savage, Inhospitable, Perilous, Feral, Predatory
+ally: The Otherworld
+opposite: The Metropolis
+
+## The Underworld (Criminal Quarter; Den)
+about: Temptation
+promises: Whatever the respectable world forbids
+threatens: Owing the wrong person
+core: Criminal, Shadowy, Seedy, Nocturnal, Underground, Shady, Morally gray, Seductive
+shadow: Corrupt, Treacherous, Cruel, Squalid, Cynical
+ally: The Otherworld
+opposite: The Sanctum
+
+## The Otherworld (Faerie; Alien World)
+about: Wonder
+promises: The impossible, close enough to touch
+threatens: Never coming back, or coming back changed
+core: Otherworldly, Magical, Strange, Mysterious, Enchanted, Alien, Dreamlike, Supernatural
+shadow: Eerie, Cursed, Unstable, Lost, Infernal
+ally: The Golden Age
+opposite: The Hometown

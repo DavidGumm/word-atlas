@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+# Downloaded by fetch-sources.sh
+setting-map/sources/
+# Private character files
+character-maker/david.json
+character-maker/pip.json

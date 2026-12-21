@@ -1,0 +1,70 @@
+# Work traits: what a job is like, never what it is called. Edit this, then run: node build.mjs
+#
+# Name | what it means | + personality it suits | ! personality it grates on | > what it tends to turn people into
+# An optional ~ list names entries the random generator should not put with this one. You can still pick both by hand.
+# Personality names come from ../personality-map/traits.txt. Close synonyms and opposites are worked out from the map.
+
+## The point of it
+Investigating | Digging out what is hidden | + Curious, Observant, Skeptical, Persistent, Analytical | ! Incurious, Gullible, Oblivious, Easily distracted | > Suspicious, Cynical
+Protecting | Standing between others and harm | + Protective, Vigilant, Courageous, Loyal, Self-sacrificing | ! Selfish, Cowardly, Negligent, Indifferent | > Wary, Tense
+Healing | Putting people back together | + Compassionate, Patient, Gentle, Precise, Calm | ! Squeamish, Callous, Panicky, Careless | > Exhausted, Detached | ~ Violence
+Teaching | Passing on what they know | + Patient, Knowledgeable, Encouraging, Articulate | ! Impatient, Condescending, Inarticulate, Dismissive | > World-weary, Wise
+Making | Bringing new things into the world | + Creative, Skilled, Meticulous, Inventive | ! Sloppy, Unimaginative, Impatient, Clumsy | > Perfectionist, Proud
+Repairing | Keeping things going | + Practical, Resourceful, Patient, Methodical | ! Impractical, Wasteful, Haphazard | > Frugal, Unsentimental
+Trading | Buying, selling and bargaining | + Persuasive, Shrewd, Sociable, Opportunistic | ! Naïve, Shy, Unambitious, Tactless | > Calculating, Materialistic
+Leading | Deciding where everyone goes next | + Commanding, Decisive, Responsible, Strategic, Inspiring | ! Indecisive, Submissive, Irresponsible, Timid | > Lonely, Controlling
+Judging | Deciding who is right | + Impartial, Discerning, Principled, Wise | ! Biased, Impulsive, Corrupt, Sentimental | > Judgmental, Detached
+Performing | Holding an audience | + Charismatic, Expressive, Theatrical, Confident | ! Shy, Reserved, Humorless, Self-doubting | > Vain, Restless
+Tending faith | Looking after belief and the believers | + Devout, Compassionate, Spiritual, Wise | ! Nihilistic, Irreverent, Amoral | > Conflicted, Humble
+Exploring | Going where others have not | + Adventurous, Curious, Intrepid, Adaptable | ! Timid, Domestic, Rigid, Sheltered | > Worldly, Wandering
+Cultivating | Growing and raising living things | + Patient, Nurturing, Hardworking, Humble | ! Restless, Lazy, Impatient | > Content, Hardy
+Serving | Looking after what others want | + Attentive, Polite, Humble, Dependable | ! Proud, Rude, Entitled, Selfish | > Resentful, Perceptive
+Taking | Getting hold of what is not theirs | + Cunning, Nimble, Daring, Unscrupulous | ! Honest, Scrupulous, Clumsy, Guilt-ridden | > Paranoid, Guarded
+Destroying | Ending things, or people | + Fierce, Fearless, Relentless, Ruthless | ! Gentle, Pacifistic, Compassionate, Squeamish | > Callous, Haunted
+Keeping knowledge | Recording, guarding and remembering | + Scholarly, Organized, Meticulous, Discreet | ! Forgetful, Incurious, Disorganized | > Reclusive, Obsessive
+
+## What the days are like
+Dangerous | They could be hurt or killed | + Courageous, Resilient, Calm, Cautious | ! Cowardly, Reckless, Fragile, Accident-prone | > Haunted, Thick-skinned
+Close to death | The dead and dying are part of it | + Composed, Stoic, Unflinching, Compassionate | ! Squeamish, Sensitive, Innocent, Carefree | > Haunted, Somber
+Done alone | Long stretches with nobody else | + Solitary, Self-reliant, Introverted, Independent | ! Gregarious, Clingy, Dependent, Talkative | > Lonely, Withdrawn | ~ Among crowds, In a close team, Leading, Performing, Giving orders
+Among crowds | Strangers all day long | + Outgoing, Sociable, Charming | ! Shy, Reclusive, Antisocial, Introverted | > Exhausted, Socially astute
+In a close team | Everyone relies on everyone | + Cooperative, Loyal, Dependable, Easygoing | ! Distrustful, Solitary, Selfish, Argumentative | > Protective, Agreeable
+Monotonous | The same thing, again and again | + Patient, Disciplined, Content, Phlegmatic | ! Restless, Adventurous, Spontaneous, Impatient | > Bored, Listless | ~ Never the same twice, Exploring, Split-second decisions, Fresh ideas
+Never the same twice | No two days alike | + Adaptable, Spontaneous, Quick-witted, Resourceful | ! Rigid, Methodical, Anxious, Uptight | > Restless, Versatile
+Physically punishing | It wears the body down | + Hardy, Tough, Athletic, Tenacious | ! Delicate, Lazy, Pampered, Sedentary | > Exhausted, Gritty
+Always on the move | Home is wherever they stopped | + Nomadic, Independent, Adaptable, Free-spirited | ! Settled, Domestic, Clingy | > Restless, Distant | ~ Cultivating
+High stakes | A mistake costs far too much | + Cold under pressure, Decisive, Focused, Confident | ! Panicky, Careless, Hesitant, Flippant | > Tense, Serious
+Strange hours | Awake while others sleep | + Solitary, Flexible, Hardy | ! Domestic, Sociable, Punctual | > Exhausted, Withdrawn
+Unsavory | Things others would rather not see | + Thick-skinned, Pragmatic, Humble | ! Squeamish, Snobbish, Prudish, Vain | > Jaded, Deadpan
+
+## Who holds the power
+Following orders | Someone else decides | + Obedient, Disciplined, Dutiful | ! Rebellious, Headstrong, Independent, Contrarian | > Resentful, Conformist | ~ Answering to no one, Leading
+Giving orders | Others do as they say | + Authoritative, Assertive, Responsible | ! Timid, Deferential, Indecisive | > Bossy, Lonely | ~ Answering to no one
+Answering to no one | Nobody to report to, nobody to blame | + Independent, Self-starting, Confident | ! Dependent, Obedient, Undisciplined | > Stubborn, Autonomous
+Bound by an oath | They swore to it | + Loyal, Honorable, Devoted, Steadfast | ! Fickle, Treacherous, Uncommitted, Free-spirited | > Rigid, Conflicted | ~ Answering to no one
+Bound by rules | There is a right way to do everything | + Scrupulous, Methodical, Dutiful | ! Unruly, Impulsive, Nonconformist, Rebellious | > Strict, Uptight | ~ Outside the law, Answering to no one, Taking
+Outside the law | They could be punished for it | + Rebellious, Cunning, Bold, Defiant | ! Obedient, Morally upright, Conventional, Anxious | > Paranoid, Elusive | ~ Judging
+Born into it | It was chosen for them | + Traditional, Dutiful, Proud | ! Rebellious, Free-spirited, Ambitious | > Resentful, Entitled
+
+## What it asks of them
+Keeping secrets | They know things they cannot say | + Discreet, Secretive, Loyal, Reserved | ! Gossipy, Candid, Transparent, Indiscreet | > Guarded, Lonely
+Deceiving | Lying well is part of the work | + Cunning, Chameleon-like, Charming, Calculating | ! Honest, Sincere, Authentic, Guilt-ridden | > Duplicitous, Distrustful
+Violence | Sometimes they have to hurt someone | + Fierce, Disciplined, Fearless, Aggressive | ! Pacifistic, Gentle, Compassionate, Timid | > Haunted, Callous
+Precision | Close is not good enough | + Precise, Meticulous, Patient, Focused | ! Sloppy, Clumsy, Impatient, Easily distracted | > Exacting, Perfectionist
+Split-second decisions | No time to think it over | + Decisive, Instinctive, Quick-witted | ! Indecisive, Hesitant, Self-doubting | > Impulsive, Tense
+Waiting | Hours of nothing, then everything | + Patient, Vigilant, Calm, Quiet | ! Impatient, Restless, Impulsive | > Introspective, Bored
+Deep study | Years of learning | + Studious, Intelligent, Curious, Disciplined | ! Incurious, Easily distracted, Lazy | > Absent-minded, Specialized
+Carrying others' pain | People bring them their worst days | + Empathetic, Caring, Patient, Supportive | ! Callous, Self-absorbed, Impatient | > Exhausted, Melancholic
+Winning people over | Nothing happens until someone says yes | + Persuasive, Charming, Diplomatic, Perceptive | ! Abrasive, Blunt, Awkward, Aloof | > Manipulative, Phony
+Moral compromise | Doing wrong for a reason | + Pragmatic, Amoral, Detached | ! Principled, Ethical, Idealistic, Honest | > Guilt-ridden, Cynical
+Fresh ideas | Yesterday's answer will not do | + Creative, Innovative, Imaginative | ! Unimaginative, Rigid, Conventional | > Eccentric, Obsessive
+
+## How the world sees it
+Respected | People stand a little straighter | + Respectable, Professional, Dignified, Responsible | ! Disreputable, Irreverent, Scandalous | > Proud, Proper | ~ Looked down on, Outside the law, Unseen, Disbelieved, Taking
+Feared | People go quiet when they arrive | + Intimidating, Stern, Formidable | ! Meek, Gentle, Likable, Harmless | > Lonely, Ruthless
+Looked down on | People are glad it is not them | + Humble, Thick-skinned, Resilient | ! Proud, Vain, Ambitious, Touchy | > Bitter, Unassuming
+Disbelieved | People think it is nonsense | + Stubborn, Determined, Nonconformist, Persistent | ! Insecure, Conformist, Self-doubting, Needy | > Bitter, Defiant
+Unseen | Nobody notices unless it goes wrong | + Unassuming, Subtle, Humble | ! Boastful, Theatrical, Flamboyant, Vain | > Resentful, Observant | ~ Performing
+In the spotlight | Everybody has an opinion about them | + Confident, Charismatic, Flamboyant | ! Shy, Modest, Reclusive, Guarded | > Narcissistic, Defensive | ~ Unseen, Keeping secrets
+Barely pays | Nobody does it for the money | + Frugal, Dedicated, Idealistic, Resourceful | ! Greedy, Materialistic, Pampered | > Anxious, Gritty | ~ Pays very well
+Pays very well | The money is hard to walk away from | + Ambitious, Materialistic, Competitive | ! Ascetic, Austere, Egalitarian | > Decadent, Greedy
